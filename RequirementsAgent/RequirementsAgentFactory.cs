@@ -38,7 +38,8 @@ public class RequirementsAgentFactory
             validationService,
             sessionHistory,
             toolCallLogger,
-            contextManager);
+            contextManager,
+            config);
     }
 
     public static RequirementsAgent CreateAgentWithOpenAI(string? workspaceBaseDirectory = null)

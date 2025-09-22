@@ -173,27 +173,105 @@ public class OpenAIProvider : ILLMProvider
     {
         var messages = new List<ChatMessage>();
 
-        // Add system prompt first
+        // 1) System prompt
         messages.Add(new SystemChatMessage(BuildSystemPrompt()));
 
-        // Add context items
-        foreach (var contextItem in request.Context)
-        {
-            ChatMessage message = contextItem.Type switch
-            {
-                ContextItemType.SystemMessage => new SystemChatMessage(contextItem.Content),
-                ContextItemType.UserMessage => new UserChatMessage(contextItem.Content),
-                ContextItemType.AssistantMessage => new AssistantChatMessage(contextItem.Content),
-                _ => new UserChatMessage(contextItem.Content)
-            };
+        // 2) Tools descriptions (as a single system message)
+        messages.Add(new SystemChatMessage(RenderToolsDescription(request.AvailableTools)));
 
-            messages.Add(message);
+        // 3) Canonical requirements JSON (from context)
+        var canonicalJson = ExtractCanonicalRequirementsJson(request.Context);
+        messages.Add(new SystemChatMessage($"Canonical requirements JSON (current state):\n{canonicalJson}"));
+
+        // 4) Requirements schema JSON (from file)
+        var schemaJson = LoadRequirementsSchemaJson();
+        if (!string.IsNullOrWhiteSpace(schemaJson))
+        {
+            messages.Add(new SystemChatMessage($"requirementsSchema (JSON):\n{schemaJson}"));
         }
 
-        // Add user prompt with available tools information
-        messages.Add(new UserChatMessage(BuildUserPrompt(request)));
+        // 5) Chronological conversation: user → agent (tool calls) → tool results → ...
+        foreach (var item in request.Context.OrderBy(c => c.Timestamp))
+        {
+            switch (item.Type)
+            {
+                case ContextItemType.UserMessage:
+                    messages.Add(new UserChatMessage(item.Content));
+                    break;
+                case ContextItemType.AssistantMessage:
+                    messages.Add(new AssistantChatMessage(item.Content));
+                    break;
+                case ContextItemType.ToolCall:
+                    messages.Add(new AssistantChatMessage($"TOOL CALL:\n{item.Content}"));
+                    break;
+                case ContextItemType.ToolResult:
+                    messages.Add(new AssistantChatMessage($"TOOL RESULT:\n{item.Content}"));
+                    break;
+                default:
+                    // Skip other metadata items to keep prompt compact
+                    break;
+            }
+        }
 
         return messages;
+    }
+
+    private string RenderToolsDescription(IEnumerable<ToolSchema> tools)
+    {
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine("Available tools:");
+        foreach (var tool in tools)
+        {
+            sb.AppendLine($"- {tool.Name}: {tool.Description}");
+            try
+            {
+                var paramJson = System.Text.Json.JsonSerializer.Serialize(tool.Parameters);
+                sb.AppendLine("  schema: " + paramJson);
+            }
+            catch
+            {
+                // ignore serialization errors
+            }
+        }
+        return sb.ToString();
+    }
+
+    private string ExtractCanonicalRequirementsJson(IEnumerable<ContextItem> context)
+    {
+        // The context manager adds the full requirements JSON as a context item's Content.
+        // Find a plausible JSON object containing overall_description and areas.
+        var candidate = context
+            .OrderByDescending(c => c.Timestamp)
+            .Select(c => c.Content)
+            .FirstOrDefault(c => !string.IsNullOrWhiteSpace(c) && c.Contains("\"overall_description\"") && c.Contains("\"areas\""));
+
+        if (!string.IsNullOrWhiteSpace(candidate))
+        {
+            return candidate;
+        }
+
+        // Fallback empty structure
+        return "{\n  \"overall_description\": \"\",\n  \"areas\": []\n}";
+    }
+
+    private string LoadRequirementsSchemaJson()
+    {
+        try
+        {
+            var currentDir = Environment.CurrentDirectory;
+            var projectRoot = currentDir;
+            if (currentDir.EndsWith("bin\\Debug\\net8.0") || currentDir.EndsWith("bin/Debug/net8.0"))
+            {
+                projectRoot = Path.GetFullPath(Path.Combine(currentDir, "..", "..", ".."));
+            }
+            var schemaPath = Path.Combine(projectRoot, "Data", "schema_requirements.json");
+            if (File.Exists(schemaPath))
+            {
+                return File.ReadAllText(schemaPath);
+            }
+        }
+        catch { }
+        return string.Empty;
     }
 
     private string BuildSystemPrompt()

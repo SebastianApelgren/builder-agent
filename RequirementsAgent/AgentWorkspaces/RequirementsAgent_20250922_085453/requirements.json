@@ -1,0 +1,12 @@
+{
+  "overall_description": "A simple gym app to support core gym operations. The exact scope (e.g., memberships, class booking, access control, payments, workout tracking) will be refined based on your priorities and target users.",
+  "areas": [
+    {
+      "id": "A-001",
+      "name": "Core",
+      "overview": "Baseline area for the MVP scope. Will be expanded with concrete functional and non-functional requirements once primary user roles and key workflows are confirmed.",
+      "functional_requirements": [],
+      "non_functional_requirements": []
+    }
+  ]
+}

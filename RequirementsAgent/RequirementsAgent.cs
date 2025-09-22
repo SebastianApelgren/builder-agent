@@ -1,6 +1,7 @@
 using Abstractions.Base;
 using Abstractions.Interfaces;
 using Abstractions.Models;
+using RequirementsAgent.Configuration;
 using RequirementsAgent.Services;
 using RequirementsAgent.Tools;
 using System.Text.Json;
@@ -13,6 +14,7 @@ public class RequirementsAgent : BaseAgent
     private readonly SessionHistoryManager _sessionHistory;
     private readonly ToolCallLoggingService _toolCallLogger;
     private readonly RequirementsAgentContextManager _requirementsContextManager;
+    private readonly OpenAIConfig _config;
 
     public RequirementsAgent(
         ILLMProvider llmProvider,
@@ -25,12 +27,14 @@ public class RequirementsAgent : BaseAgent
         JsonValidationService validationService,
         SessionHistoryManager sessionHistory,
         ToolCallLoggingService toolCallLogger,
-        RequirementsAgentContextManager requirementsContextManager) 
+        RequirementsAgentContextManager requirementsContextManager,
+        OpenAIConfig config) 
         : base(llmProvider, contextManager, executionState)
     {
         _sessionHistory = sessionHistory;
         _toolCallLogger = toolCallLogger;
         _requirementsContextManager = requirementsContextManager;
+        _config = config;
         
         // Initialize tools
         _tools = new List<ITool>
@@ -71,8 +75,8 @@ public class RequirementsAgent : BaseAgent
                 Context = contextWindow.Items,
                 AvailableTools = _tools.Select(t => t.Schema).ToList(),
                 UsefulData = contextWindow.UsefulData,
-                MaxTokens = 4000,
-                Temperature = 0.7
+                MaxTokens = _config.MaxTokens,
+                Temperature = _config.Temperature
             };
 
             ToolCallResponse toolCallResponse = await _llmProvider.GenerateToolCallsAsync(toolCallRequest, cancellationToken);
