@@ -1,0 +1,65 @@
+{
+  "_id": "$",
+  "_cmd": "none",
+  "key": "",
+  "uid": 0,
+  "applications": [
+    {
+      "_id": "$.applications[0]",
+      "_cmd": "created",
+      "uid": 46328059,
+      "key": "728c99ff",
+      "description": "Enkel applikation f\u00F6r gymhantering",
+      "name": {
+        "labels": {
+          "en": "GymApp"
+        }
+      },
+      "_primary_key": "uid",
+      "db_groups": [
+        {
+          "_id": "$.applications[0].db_groups[0]",
+          "_cmd": "created",
+          "uid": 55583966,
+          "key": "9e0374fe",
+          "description": "Group for Members",
+          "name": {
+            "labels": {
+              "en": "Members"
+            }
+          },
+          "_primary_key": "uid",
+          "db_classes": []
+        },
+        {
+          "_id": "$.applications[0].db_groups[1]",
+          "_cmd": "created",
+          "uid": 52110896,
+          "key": "d065909e",
+          "description": "Group for Classes",
+          "name": {
+            "labels": {
+              "en": "Classes"
+            }
+          },
+          "_primary_key": "uid",
+          "db_classes": []
+        },
+        {
+          "_id": "$.applications[0].db_groups[2]",
+          "_cmd": "created",
+          "uid": 57062580,
+          "key": "2f589f73",
+          "description": "Group for Instructors",
+          "name": {
+            "labels": {
+              "en": "Instructors"
+            }
+          },
+          "_primary_key": "uid",
+          "db_classes": []
+        }
+      ]
+    }
+  ]
+}

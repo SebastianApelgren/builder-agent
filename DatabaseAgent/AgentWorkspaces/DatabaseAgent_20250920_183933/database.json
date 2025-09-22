@@ -1,0 +1,1627 @@
+{
+  "_id": "$",
+  "_cmd": "none",
+  "key": "",
+  "uid": 0,
+  "applications": [
+    {
+      "_id": "$.applications[0]",
+      "_cmd": "created",
+      "uid": 51071497,
+      "key": "b34d72a3",
+      "description": "Gym-app (Alt B): medlemskap, betalningar, flera instrukt\u00F6rer, location-klass, v\u00E4ntelista och n\u00E4rvaro.",
+      "name": {
+        "labels": {
+          "en": "GymApp"
+        }
+      },
+      "_primary_key": "uid",
+      "db_groups": [
+        {
+          "_id": "$.applications[0].db_groups[0]",
+          "_cmd": "created",
+          "uid": 49845385,
+          "key": "fda9b02d",
+          "description": "Group for Members",
+          "name": {
+            "labels": {
+              "en": "Members"
+            }
+          },
+          "_primary_key": "uid",
+          "db_classes": [
+            {
+              "_id": "$.applications[0].db_groups[0].db_classes[0]",
+              "_cmd": "created",
+              "uid": 47837628,
+              "key": "c5af892d",
+              "description": "",
+              "name": {
+                "labels": {
+                  "en": "Member"
+                }
+              },
+              "_primary_key": "uid",
+              "own_segment": false,
+              "own_cluster": false,
+              "attributes": [
+                {
+                  "_id": "$.applications[0].db_groups[0].db_classes[0].attributes[0]",
+                  "_cmd": "created",
+                  "uid": 54499918,
+                  "key": "c6904346",
+                  "description": "",
+                  "type": 7,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": true,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 200,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                },
+                {
+                  "_id": "$.applications[0].db_groups[0].db_classes[0].attributes[1]",
+                  "_cmd": "created",
+                  "uid": 47471440,
+                  "key": "a78c7b54",
+                  "description": "",
+                  "type": 7,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": false,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 255,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                },
+                {
+                  "_id": "$.applications[0].db_groups[0].db_classes[0].attributes[2]",
+                  "_cmd": "created",
+                  "uid": 46773119,
+                  "key": "7553600c",
+                  "description": "",
+                  "type": 7,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": false,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 50,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                }
+              ],
+              "out_relations": [
+                {
+                  "_id": "$.applications[0].db_groups[0].db_classes[0].out_relations[0]",
+                  "_cmd": "created",
+                  "uid": 51777055,
+                  "key": "f104f68c",
+                  "out_name": "Bookings",
+                  "_primary_key": "uid",
+                  "out_cardinality": 1,
+                  "out_can_create_by": false,
+                  "out_is_component": false,
+                  "out_label": {
+                    "labels": {}
+                  },
+                  "out_description": "",
+                  "in_name": "inBookings",
+                  "in_cardinality": 0,
+                  "in_is_parent": false,
+                  "in_label": {
+                    "labels": {}
+                  },
+                  "in_description": "Incoming relation for ",
+                  "out_class": "Booking",
+                  "out_cluster": "",
+                  "in_class": "",
+                  "in_cluster": ""
+                },
+                {
+                  "_id": "$.applications[0].db_groups[0].db_classes[0].out_relations[1]",
+                  "_cmd": "created",
+                  "uid": 57208309,
+                  "key": "65efbe62",
+                  "out_name": "Subscriptions",
+                  "_primary_key": "uid",
+                  "out_cardinality": 1,
+                  "out_can_create_by": false,
+                  "out_is_component": false,
+                  "out_label": {
+                    "labels": {}
+                  },
+                  "out_description": "",
+                  "in_name": "inSubscriptions",
+                  "in_cardinality": 0,
+                  "in_is_parent": false,
+                  "in_label": {
+                    "labels": {}
+                  },
+                  "in_description": "Incoming relation for ",
+                  "out_class": "MemberSubscription",
+                  "out_cluster": "",
+                  "in_class": "",
+                  "in_cluster": ""
+                },
+                {
+                  "_id": "$.applications[0].db_groups[0].db_classes[0].out_relations[2]",
+                  "_cmd": "created",
+                  "uid": 49167491,
+                  "key": "e63b36e1",
+                  "out_name": "WaitlistEntries",
+                  "_primary_key": "uid",
+                  "out_cardinality": 1,
+                  "out_can_create_by": false,
+                  "out_is_component": false,
+                  "out_label": {
+                    "labels": {}
+                  },
+                  "out_description": "",
+                  "in_name": "inWaitlistEntries",
+                  "in_cardinality": 0,
+                  "in_is_parent": false,
+                  "in_label": {
+                    "labels": {}
+                  },
+                  "in_description": "Incoming relation for ",
+                  "out_class": "WaitlistEntry",
+                  "out_cluster": "",
+                  "in_class": "",
+                  "in_cluster": ""
+                },
+                {
+                  "_id": "$.applications[0].db_groups[0].db_classes[0].out_relations[3]",
+                  "_cmd": "created",
+                  "uid": 52437928,
+                  "key": "bdb4be50",
+                  "out_name": "Attendances",
+                  "_primary_key": "uid",
+                  "out_cardinality": 1,
+                  "out_can_create_by": false,
+                  "out_is_component": false,
+                  "out_label": {
+                    "labels": {}
+                  },
+                  "out_description": "",
+                  "in_name": "inAttendances",
+                  "in_cardinality": 0,
+                  "in_is_parent": false,
+                  "in_label": {
+                    "labels": {}
+                  },
+                  "in_description": "Incoming relation for ",
+                  "out_class": "Attendance",
+                  "out_cluster": "",
+                  "in_class": "",
+                  "in_cluster": ""
+                }
+              ],
+              "in_relations": [
+                {
+                  "_id": "$.applications[0].db_groups[0].db_classes[0].out_relations[0]"
+                },
+                {
+                  "_id": "$.applications[0].db_groups[0].db_classes[0].out_relations[1]"
+                },
+                {
+                  "_id": "$.applications[0].db_groups[0].db_classes[0].out_relations[2]"
+                },
+                {
+                  "_id": "$.applications[0].db_groups[0].db_classes[0].out_relations[3]"
+                }
+              ],
+              "clusters": []
+            }
+          ]
+        },
+        {
+          "_id": "$.applications[0].db_groups[1]",
+          "_cmd": "created",
+          "uid": 56402115,
+          "key": "d42d0859",
+          "description": "Group for Instructors",
+          "name": {
+            "labels": {
+              "en": "Instructors"
+            }
+          },
+          "_primary_key": "uid",
+          "db_classes": [
+            {
+              "_id": "$.applications[0].db_groups[1].db_classes[0]",
+              "_cmd": "created",
+              "uid": 51239812,
+              "key": "8c88ead2",
+              "description": "",
+              "name": {
+                "labels": {
+                  "en": "Instructor"
+                }
+              },
+              "_primary_key": "uid",
+              "own_segment": false,
+              "own_cluster": false,
+              "attributes": [
+                {
+                  "_id": "$.applications[0].db_groups[1].db_classes[0].attributes[0]",
+                  "_cmd": "created",
+                  "uid": 49677725,
+                  "key": "29a1a243",
+                  "description": "",
+                  "type": 7,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": true,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 200,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                },
+                {
+                  "_id": "$.applications[0].db_groups[1].db_classes[0].attributes[1]",
+                  "_cmd": "created",
+                  "uid": 57447168,
+                  "key": "8197629c",
+                  "description": "",
+                  "type": 7,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": false,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 255,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                },
+                {
+                  "_id": "$.applications[0].db_groups[1].db_classes[0].attributes[2]",
+                  "_cmd": "created",
+                  "uid": 46555146,
+                  "key": "12508769",
+                  "description": "",
+                  "type": 7,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": false,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 100,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                }
+              ],
+              "out_relations": [
+                {
+                  "_id": "$.applications[0].db_groups[1].db_classes[0].out_relations[0]",
+                  "_cmd": "created",
+                  "uid": 54912633,
+                  "key": "250992ad",
+                  "out_name": "ClassAssignments",
+                  "_primary_key": "uid",
+                  "out_cardinality": 1,
+                  "out_can_create_by": false,
+                  "out_is_component": false,
+                  "out_label": {
+                    "labels": {}
+                  },
+                  "out_description": "",
+                  "in_name": "inClassAssignments",
+                  "in_cardinality": 0,
+                  "in_is_parent": false,
+                  "in_label": {
+                    "labels": {}
+                  },
+                  "in_description": "Incoming relation for ",
+                  "out_class": "ClassInstructor",
+                  "out_cluster": "",
+                  "in_class": "",
+                  "in_cluster": ""
+                }
+              ],
+              "in_relations": [
+                {
+                  "_id": "$.applications[0].db_groups[1].db_classes[0].out_relations[0]"
+                }
+              ],
+              "clusters": []
+            }
+          ]
+        },
+        {
+          "_id": "$.applications[0].db_groups[2]",
+          "_cmd": "created",
+          "uid": 50880474,
+          "key": "81e7c84a",
+          "description": "Group for Classes",
+          "name": {
+            "labels": {
+              "en": "Classes"
+            }
+          },
+          "_primary_key": "uid",
+          "db_classes": [
+            {
+              "_id": "$.applications[0].db_groups[2].db_classes[0]",
+              "_cmd": "created",
+              "uid": 56271474,
+              "key": "5eabee4d",
+              "description": "",
+              "name": {
+                "labels": {
+                  "en": "WorkoutClass"
+                }
+              },
+              "_primary_key": "uid",
+              "own_segment": false,
+              "own_cluster": false,
+              "attributes": [
+                {
+                  "_id": "$.applications[0].db_groups[2].db_classes[0].attributes[0]",
+                  "_cmd": "created",
+                  "uid": 54478116,
+                  "key": "1191e4e2",
+                  "description": "",
+                  "type": 7,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": true,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 200,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                },
+                {
+                  "_id": "$.applications[0].db_groups[2].db_classes[0].attributes[1]",
+                  "_cmd": "created",
+                  "uid": 48420556,
+                  "key": "57231475",
+                  "description": "",
+                  "type": 12,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": false,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 0,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                },
+                {
+                  "_id": "$.applications[0].db_groups[2].db_classes[0].attributes[2]",
+                  "_cmd": "created",
+                  "uid": 56779423,
+                  "key": "76cdbc08",
+                  "description": "",
+                  "type": 1,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": false,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 0,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                },
+                {
+                  "_id": "$.applications[0].db_groups[2].db_classes[0].attributes[3]",
+                  "_cmd": "created",
+                  "uid": 49373295,
+                  "key": "ac3aa232",
+                  "description": "",
+                  "type": 1,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": false,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 0,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                },
+                {
+                  "_id": "$.applications[0].db_groups[2].db_classes[0].attributes[4]",
+                  "_cmd": "created",
+                  "uid": 46741030,
+                  "key": "d224c287",
+                  "description": "",
+                  "type": 1,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": false,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 0,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                },
+                {
+                  "_id": "$.applications[0].db_groups[2].db_classes[0].attributes[5]",
+                  "_cmd": "created",
+                  "uid": 53546187,
+                  "key": "53754dca",
+                  "description": "",
+                  "type": 10,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": true,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": false,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 0,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                }
+              ],
+              "out_relations": [],
+              "in_relations": [],
+              "clusters": []
+            },
+            {
+              "_id": "$.applications[0].db_groups[2].db_classes[1]",
+              "_cmd": "created",
+              "uid": 49808416,
+              "key": "c5cc95a5",
+              "description": "",
+              "name": {
+                "labels": {
+                  "en": "ClassInstructor"
+                }
+              },
+              "_primary_key": "uid",
+              "own_segment": false,
+              "own_cluster": false,
+              "attributes": [
+                {
+                  "_id": "$.applications[0].db_groups[2].db_classes[1].attributes[0]",
+                  "_cmd": "created",
+                  "uid": 56991458,
+                  "key": "bd975784",
+                  "description": "",
+                  "type": 7,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": false,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 50,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                }
+              ],
+              "out_relations": [
+                {
+                  "_id": "$.applications[0].db_groups[2].db_classes[1].out_relations[0]",
+                  "_cmd": "created",
+                  "uid": 53984847,
+                  "key": "dcb0f6ae",
+                  "out_name": "Class",
+                  "_primary_key": "uid",
+                  "out_cardinality": 1,
+                  "out_can_create_by": false,
+                  "out_is_component": false,
+                  "out_label": {
+                    "labels": {}
+                  },
+                  "out_description": "",
+                  "in_name": "inClass",
+                  "in_cardinality": 0,
+                  "in_is_parent": false,
+                  "in_label": {
+                    "labels": {}
+                  },
+                  "in_description": "Incoming relation for ",
+                  "out_class": "WorkoutClass",
+                  "out_cluster": "",
+                  "in_class": "",
+                  "in_cluster": ""
+                }
+              ],
+              "in_relations": [
+                {
+                  "_id": "$.applications[0].db_groups[2].db_classes[1].out_relations[0]"
+                }
+              ],
+              "clusters": []
+            }
+          ]
+        },
+        {
+          "_id": "$.applications[0].db_groups[3]",
+          "_cmd": "created",
+          "uid": 47028864,
+          "key": "9b739a84",
+          "description": "Group for Bookings",
+          "name": {
+            "labels": {
+              "en": "Bookings"
+            }
+          },
+          "_primary_key": "uid",
+          "db_classes": [
+            {
+              "_id": "$.applications[0].db_groups[3].db_classes[0]",
+              "_cmd": "created",
+              "uid": 52572955,
+              "key": "2a08e70a",
+              "description": "",
+              "name": {
+                "labels": {
+                  "en": "Booking"
+                }
+              },
+              "_primary_key": "uid",
+              "own_segment": false,
+              "own_cluster": false,
+              "attributes": [
+                {
+                  "_id": "$.applications[0].db_groups[3].db_classes[0].attributes[0]",
+                  "_cmd": "created",
+                  "uid": 47362291,
+                  "key": "3a7f93e1",
+                  "description": "",
+                  "type": 7,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": false,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 30,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                },
+                {
+                  "_id": "$.applications[0].db_groups[3].db_classes[0].attributes[1]",
+                  "_cmd": "created",
+                  "uid": 55627099,
+                  "key": "4e514e98",
+                  "description": "",
+                  "type": 12,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": false,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 0,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                },
+                {
+                  "_id": "$.applications[0].db_groups[3].db_classes[0].attributes[2]",
+                  "_cmd": "created",
+                  "uid": 57072964,
+                  "key": "8263b9c2",
+                  "description": "",
+                  "type": 12,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": false,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 0,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                }
+              ],
+              "out_relations": [
+                {
+                  "_id": "$.applications[0].db_groups[3].db_classes[0].out_relations[0]",
+                  "_cmd": "created",
+                  "uid": 46838947,
+                  "key": "a7777868",
+                  "out_name": "Class",
+                  "_primary_key": "uid",
+                  "out_cardinality": 1,
+                  "out_can_create_by": false,
+                  "out_is_component": false,
+                  "out_label": {
+                    "labels": {}
+                  },
+                  "out_description": "",
+                  "in_name": "inClass",
+                  "in_cardinality": 0,
+                  "in_is_parent": false,
+                  "in_label": {
+                    "labels": {}
+                  },
+                  "in_description": "Incoming relation for ",
+                  "out_class": "WorkoutClass",
+                  "out_cluster": "",
+                  "in_class": "",
+                  "in_cluster": ""
+                }
+              ],
+              "in_relations": [
+                {
+                  "_id": "$.applications[0].db_groups[3].db_classes[0].out_relations[0]"
+                }
+              ],
+              "clusters": []
+            },
+            {
+              "_id": "$.applications[0].db_groups[3].db_classes[1]",
+              "_cmd": "created",
+              "uid": 55672852,
+              "key": "548e6875",
+              "description": "",
+              "name": {
+                "labels": {
+                  "en": "WaitlistEntry"
+                }
+              },
+              "_primary_key": "uid",
+              "own_segment": false,
+              "own_cluster": false,
+              "attributes": [
+                {
+                  "_id": "$.applications[0].db_groups[3].db_classes[1].attributes[0]",
+                  "_cmd": "created",
+                  "uid": 51663004,
+                  "key": "1721c283",
+                  "description": "",
+                  "type": 12,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": false,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 0,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                }
+              ],
+              "out_relations": [
+                {
+                  "_id": "$.applications[0].db_groups[3].db_classes[1].out_relations[0]",
+                  "_cmd": "created",
+                  "uid": 56241160,
+                  "key": "7ee5a18a",
+                  "out_name": "Class",
+                  "_primary_key": "uid",
+                  "out_cardinality": 1,
+                  "out_can_create_by": false,
+                  "out_is_component": false,
+                  "out_label": {
+                    "labels": {}
+                  },
+                  "out_description": "",
+                  "in_name": "inClass",
+                  "in_cardinality": 0,
+                  "in_is_parent": false,
+                  "in_label": {
+                    "labels": {}
+                  },
+                  "in_description": "Incoming relation for ",
+                  "out_class": "WorkoutClass",
+                  "out_cluster": "",
+                  "in_class": "",
+                  "in_cluster": ""
+                }
+              ],
+              "in_relations": [
+                {
+                  "_id": "$.applications[0].db_groups[3].db_classes[1].out_relations[0]"
+                }
+              ],
+              "clusters": []
+            },
+            {
+              "_id": "$.applications[0].db_groups[3].db_classes[2]",
+              "_cmd": "created",
+              "uid": 47418725,
+              "key": "607ce483",
+              "description": "",
+              "name": {
+                "labels": {
+                  "en": "Attendance"
+                }
+              },
+              "_primary_key": "uid",
+              "own_segment": false,
+              "own_cluster": false,
+              "attributes": [
+                {
+                  "_id": "$.applications[0].db_groups[3].db_classes[2].attributes[0]",
+                  "_cmd": "created",
+                  "uid": 51324493,
+                  "key": "595c9b23",
+                  "description": "",
+                  "type": 12,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": false,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 0,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                },
+                {
+                  "_id": "$.applications[0].db_groups[3].db_classes[2].attributes[1]",
+                  "_cmd": "created",
+                  "uid": 57118614,
+                  "key": "214d7f4d",
+                  "description": "",
+                  "type": 10,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": false,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 0,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                }
+              ],
+              "out_relations": [
+                {
+                  "_id": "$.applications[0].db_groups[3].db_classes[2].out_relations[0]",
+                  "_cmd": "created",
+                  "uid": 56853291,
+                  "key": "6543487e",
+                  "out_name": "Class",
+                  "_primary_key": "uid",
+                  "out_cardinality": 1,
+                  "out_can_create_by": false,
+                  "out_is_component": false,
+                  "out_label": {
+                    "labels": {}
+                  },
+                  "out_description": "",
+                  "in_name": "inClass",
+                  "in_cardinality": 0,
+                  "in_is_parent": false,
+                  "in_label": {
+                    "labels": {}
+                  },
+                  "in_description": "Incoming relation for ",
+                  "out_class": "WorkoutClass",
+                  "out_cluster": "",
+                  "in_class": "",
+                  "in_cluster": ""
+                }
+              ],
+              "in_relations": [
+                {
+                  "_id": "$.applications[0].db_groups[3].db_classes[2].out_relations[0]"
+                }
+              ],
+              "clusters": []
+            }
+          ]
+        },
+        {
+          "_id": "$.applications[0].db_groups[4]",
+          "_cmd": "created",
+          "uid": 47297837,
+          "key": "7535ece7",
+          "description": "Group for Memberships",
+          "name": {
+            "labels": {
+              "en": "Memberships"
+            }
+          },
+          "_primary_key": "uid",
+          "db_classes": [
+            {
+              "_id": "$.applications[0].db_groups[4].db_classes[0]",
+              "_cmd": "created",
+              "uid": 53053382,
+              "key": "81a451de",
+              "description": "",
+              "name": {
+                "labels": {
+                  "en": "MembershipPlan"
+                }
+              },
+              "_primary_key": "uid",
+              "own_segment": false,
+              "own_cluster": false,
+              "attributes": [
+                {
+                  "_id": "$.applications[0].db_groups[4].db_classes[0].attributes[0]",
+                  "_cmd": "created",
+                  "uid": 48311811,
+                  "key": "74265725",
+                  "description": "",
+                  "type": 7,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": true,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 100,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                },
+                {
+                  "_id": "$.applications[0].db_groups[4].db_classes[0].attributes[1]",
+                  "_cmd": "created",
+                  "uid": 46701583,
+                  "key": "0efd7d8e",
+                  "description": "",
+                  "type": 5,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": false,
+                  "numeric_length": 10,
+                  "numeric_decimals": 2,
+                  "size": 0,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                },
+                {
+                  "_id": "$.applications[0].db_groups[4].db_classes[0].attributes[2]",
+                  "_cmd": "created",
+                  "uid": 52745531,
+                  "key": "c35ab4e6",
+                  "description": "",
+                  "type": 7,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": false,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 50,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                }
+              ],
+              "out_relations": [],
+              "in_relations": [],
+              "clusters": []
+            },
+            {
+              "_id": "$.applications[0].db_groups[4].db_classes[1]",
+              "_cmd": "created",
+              "uid": 50993940,
+              "key": "2c40b2d2",
+              "description": "",
+              "name": {
+                "labels": {
+                  "en": "MemberSubscription"
+                }
+              },
+              "_primary_key": "uid",
+              "own_segment": false,
+              "own_cluster": false,
+              "attributes": [
+                {
+                  "_id": "$.applications[0].db_groups[4].db_classes[1].attributes[0]",
+                  "_cmd": "created",
+                  "uid": 49349745,
+                  "key": "4917b08a",
+                  "description": "",
+                  "type": 11,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": false,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 0,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                },
+                {
+                  "_id": "$.applications[0].db_groups[4].db_classes[1].attributes[1]",
+                  "_cmd": "created",
+                  "uid": 48392955,
+                  "key": "01fd179c",
+                  "description": "",
+                  "type": 11,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": false,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 0,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                },
+                {
+                  "_id": "$.applications[0].db_groups[4].db_classes[1].attributes[2]",
+                  "_cmd": "created",
+                  "uid": 52746234,
+                  "key": "62b6133c",
+                  "description": "",
+                  "type": 7,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": false,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 30,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                },
+                {
+                  "_id": "$.applications[0].db_groups[4].db_classes[1].attributes[3]",
+                  "_cmd": "created",
+                  "uid": 51577330,
+                  "key": "6a6357a1",
+                  "description": "",
+                  "type": 10,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": true,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": false,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 0,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                }
+              ],
+              "out_relations": [
+                {
+                  "_id": "$.applications[0].db_groups[4].db_classes[1].out_relations[0]",
+                  "_cmd": "created",
+                  "uid": 51786970,
+                  "key": "02403c3b",
+                  "out_name": "Plan",
+                  "_primary_key": "uid",
+                  "out_cardinality": 1,
+                  "out_can_create_by": false,
+                  "out_is_component": false,
+                  "out_label": {
+                    "labels": {}
+                  },
+                  "out_description": "",
+                  "in_name": "inPlan",
+                  "in_cardinality": 0,
+                  "in_is_parent": false,
+                  "in_label": {
+                    "labels": {}
+                  },
+                  "in_description": "Incoming relation for ",
+                  "out_class": "MembershipPlan",
+                  "out_cluster": "",
+                  "in_class": "",
+                  "in_cluster": ""
+                }
+              ],
+              "in_relations": [
+                {
+                  "_id": "$.applications[0].db_groups[4].db_classes[1].out_relations[0]"
+                }
+              ],
+              "clusters": []
+            }
+          ]
+        },
+        {
+          "_id": "$.applications[0].db_groups[5]",
+          "_cmd": "created",
+          "uid": 49832104,
+          "key": "22263de0",
+          "description": "Group for Payments",
+          "name": {
+            "labels": {
+              "en": "Payments"
+            }
+          },
+          "_primary_key": "uid",
+          "db_classes": [
+            {
+              "_id": "$.applications[0].db_groups[5].db_classes[0]",
+              "_cmd": "created",
+              "uid": 55982896,
+              "key": "a0876f3f",
+              "description": "",
+              "name": {
+                "labels": {
+                  "en": "Payment"
+                }
+              },
+              "_primary_key": "uid",
+              "own_segment": false,
+              "own_cluster": false,
+              "attributes": [
+                {
+                  "_id": "$.applications[0].db_groups[5].db_classes[0].attributes[0]",
+                  "_cmd": "created",
+                  "uid": 47109828,
+                  "key": "5c1e7b29",
+                  "description": "",
+                  "type": 5,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": false,
+                  "numeric_length": 10,
+                  "numeric_decimals": 2,
+                  "size": 0,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                },
+                {
+                  "_id": "$.applications[0].db_groups[5].db_classes[0].attributes[1]",
+                  "_cmd": "created",
+                  "uid": 51537783,
+                  "key": "153cb873",
+                  "description": "",
+                  "type": 7,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "SEK",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": false,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 10,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                },
+                {
+                  "_id": "$.applications[0].db_groups[5].db_classes[0].attributes[2]",
+                  "_cmd": "created",
+                  "uid": 52263513,
+                  "key": "3322563b",
+                  "description": "",
+                  "type": 7,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": false,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 30,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                },
+                {
+                  "_id": "$.applications[0].db_groups[5].db_classes[0].attributes[3]",
+                  "_cmd": "created",
+                  "uid": 46770541,
+                  "key": "97ae730e",
+                  "description": "",
+                  "type": 12,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": false,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 0,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                },
+                {
+                  "_id": "$.applications[0].db_groups[5].db_classes[0].attributes[4]",
+                  "_cmd": "created",
+                  "uid": 54069051,
+                  "key": "efc13cbc",
+                  "description": "",
+                  "type": 12,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": false,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 0,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                },
+                {
+                  "_id": "$.applications[0].db_groups[5].db_classes[0].attributes[5]",
+                  "_cmd": "created",
+                  "uid": 51344516,
+                  "key": "d8102c67",
+                  "description": "",
+                  "type": 7,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": false,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 30,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                },
+                {
+                  "_id": "$.applications[0].db_groups[5].db_classes[0].attributes[6]",
+                  "_cmd": "created",
+                  "uid": 53336023,
+                  "key": "b22bc497",
+                  "description": "",
+                  "type": 7,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": false,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 100,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                }
+              ],
+              "out_relations": [
+                {
+                  "_id": "$.applications[0].db_groups[5].db_classes[0].out_relations[0]",
+                  "_cmd": "created",
+                  "uid": 47683904,
+                  "key": "0a886453",
+                  "out_name": "Subscription",
+                  "_primary_key": "uid",
+                  "out_cardinality": 1,
+                  "out_can_create_by": false,
+                  "out_is_component": false,
+                  "out_label": {
+                    "labels": {}
+                  },
+                  "out_description": "",
+                  "in_name": "inSubscription",
+                  "in_cardinality": 0,
+                  "in_is_parent": false,
+                  "in_label": {
+                    "labels": {}
+                  },
+                  "in_description": "Incoming relation for ",
+                  "out_class": "MemberSubscription",
+                  "out_cluster": "",
+                  "in_class": "",
+                  "in_cluster": ""
+                },
+                {
+                  "_id": "$.applications[0].db_groups[5].db_classes[0].out_relations[1]",
+                  "_cmd": "created",
+                  "uid": 57455902,
+                  "key": "81b6926b",
+                  "out_name": "Booking",
+                  "_primary_key": "uid",
+                  "out_cardinality": 1,
+                  "out_can_create_by": false,
+                  "out_is_component": false,
+                  "out_label": {
+                    "labels": {}
+                  },
+                  "out_description": "",
+                  "in_name": "inBooking",
+                  "in_cardinality": 0,
+                  "in_is_parent": false,
+                  "in_label": {
+                    "labels": {}
+                  },
+                  "in_description": "Incoming relation for ",
+                  "out_class": "Booking",
+                  "out_cluster": "",
+                  "in_class": "",
+                  "in_cluster": ""
+                }
+              ],
+              "in_relations": [
+                {
+                  "_id": "$.applications[0].db_groups[5].db_classes[0].out_relations[0]"
+                },
+                {
+                  "_id": "$.applications[0].db_groups[5].db_classes[0].out_relations[1]"
+                }
+              ],
+              "clusters": []
+            }
+          ]
+        },
+        {
+          "_id": "$.applications[0].db_groups[6]",
+          "_cmd": "created",
+          "uid": 55501955,
+          "key": "b576ed12",
+          "description": "Group for Locations",
+          "name": {
+            "labels": {
+              "en": "Locations"
+            }
+          },
+          "_primary_key": "uid",
+          "db_classes": [
+            {
+              "_id": "$.applications[0].db_groups[6].db_classes[0]",
+              "_cmd": "created",
+              "uid": 55929552,
+              "key": "58297c5e",
+              "description": "",
+              "name": {
+                "labels": {
+                  "en": "Location"
+                }
+              },
+              "_primary_key": "uid",
+              "own_segment": false,
+              "own_cluster": false,
+              "attributes": [
+                {
+                  "_id": "$.applications[0].db_groups[6].db_classes[0].attributes[0]",
+                  "_cmd": "created",
+                  "uid": 55467709,
+                  "key": "37c16d71",
+                  "description": "",
+                  "type": 7,
+                  "name": {
+                    "labels": {}
+                  },
+                  "_primary_key": "uid",
+                  "cluster": "",
+                  "default_string": "",
+                  "default_bool": false,
+                  "default_long": null,
+                  "default_double": null,
+                  "is_name": true,
+                  "numeric_length": 0,
+                  "numeric_decimals": 0,
+                  "size": 200,
+                  "is_primary_key": false,
+                  "label": {
+                    "labels": {}
+                  },
+                  "enums": []
+                }
+              ],
+              "out_relations": [
+                {
+                  "_id": "$.applications[0].db_groups[6].db_classes[0].out_relations[0]",
+                  "_cmd": "created",
+                  "uid": 46610279,
+                  "key": "150c8e44",
+                  "out_name": "Classes",
+                  "_primary_key": "uid",
+                  "out_cardinality": 1,
+                  "out_can_create_by": false,
+                  "out_is_component": false,
+                  "out_label": {
+                    "labels": {}
+                  },
+                  "out_description": "",
+                  "in_name": "inClasses",
+                  "in_cardinality": 0,
+                  "in_is_parent": false,
+                  "in_label": {
+                    "labels": {}
+                  },
+                  "in_description": "Incoming relation for ",
+                  "out_class": "WorkoutClass",
+                  "out_cluster": "",
+                  "in_class": "",
+                  "in_cluster": ""
+                }
+              ],
+              "in_relations": [
+                {
+                  "_id": "$.applications[0].db_groups[6].db_classes[0].out_relations[0]"
+                }
+              ],
+              "clusters": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

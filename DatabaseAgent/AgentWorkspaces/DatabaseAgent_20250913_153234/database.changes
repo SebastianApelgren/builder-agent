@@ -1,0 +1,61 @@
+{
+  "changes": [
+    {
+      "timestamp": "2025-09-13T15:32:34.286Z",
+      "change_type": "application_with_groups_created",
+      "details": "Created application \u0027GymManagement\u0027 with 3 empty groups: Members, Classes, Instructors",
+      "metadata": {
+        "app_name": "GymManagement",
+        "groups_count": 3,
+        "group_names": [
+          "Members",
+          "Classes",
+          "Instructors"
+        ]
+      },
+      "operations": [
+        {
+          "operation_type": "create",
+          "target_type": "application",
+          "target_id": "GymManagement",
+          "target_name": "GymManagement",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created application \u0027GymManagement\u0027"
+        },
+        {
+          "operation_type": "create",
+          "target_type": "group",
+          "target_id": "Members",
+          "target_name": "Members",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created group \u0027Members\u0027 in application \u0027GymManagement\u0027"
+        },
+        {
+          "operation_type": "create",
+          "target_type": "group",
+          "target_id": "Classes",
+          "target_name": "Classes",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created group \u0027Classes\u0027 in application \u0027GymManagement\u0027"
+        },
+        {
+          "operation_type": "create",
+          "target_type": "group",
+          "target_id": "Instructors",
+          "target_name": "Instructors",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created group \u0027Instructors\u0027 in application \u0027GymManagement\u0027"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "created": "2025-09-13T15:32:34.144Z",
+    "version": "2.0.0",
+    "workspace": "C:\\Users\\Sebastian Apelgren\\code\\builder-agent\\DatabaseAgent\\AgentWorkspaces\\DatabaseAgent_20250913_153234"
+  }
+}

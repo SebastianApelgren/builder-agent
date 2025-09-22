@@ -1,0 +1,65 @@
+{
+  "_id": "$",
+  "_cmd": "none",
+  "key": "",
+  "uid": 0,
+  "applications": [
+    {
+      "_id": "$.applications[0]",
+      "_cmd": "created",
+      "uid": 54868867,
+      "key": "f88d2696",
+      "description": "System f\u00F6r gymhantering",
+      "name": {
+        "labels": {
+          "en": "GymManagement"
+        }
+      },
+      "_primary_key": "uid",
+      "db_groups": [
+        {
+          "_id": "$.applications[0].db_groups[0]",
+          "_cmd": "created",
+          "uid": 50720933,
+          "key": "34847949",
+          "description": "Group for Members",
+          "name": {
+            "labels": {
+              "en": "Members"
+            }
+          },
+          "_primary_key": "uid",
+          "db_classes": []
+        },
+        {
+          "_id": "$.applications[0].db_groups[1]",
+          "_cmd": "created",
+          "uid": 48076713,
+          "key": "eb005c87",
+          "description": "Group for Classes",
+          "name": {
+            "labels": {
+              "en": "Classes"
+            }
+          },
+          "_primary_key": "uid",
+          "db_classes": []
+        },
+        {
+          "_id": "$.applications[0].db_groups[2]",
+          "_cmd": "created",
+          "uid": 49522811,
+          "key": "017ba922",
+          "description": "Group for Instructors",
+          "name": {
+            "labels": {
+              "en": "Instructors"
+            }
+          },
+          "_primary_key": "uid",
+          "db_classes": []
+        }
+      ]
+    }
+  ]
+}

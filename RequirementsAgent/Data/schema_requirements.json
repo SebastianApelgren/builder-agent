@@ -1,0 +1,155 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "System Requirements Specification",
+	"type": "object",
+	"properties": {
+		"overall_description": {
+			"type": "string",
+			"description": "Kort sammanfattning av systemets syfte, primära användare och värdeflöden."
+		},
+		"areas": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"pattern": "^A-[0-9]{3}$",
+						"description": "Unikt ID för området, t.ex. A-001."
+					},
+					"name": {
+						"type": "string",
+						"description": "Namn på området."
+					},
+					"overview": {
+						"type": "string",
+						"description": "Kort beskrivning av ansvaret och avgränsningen."
+					},
+					"functional_requirements": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"id": {
+									"type": "string",
+									"pattern": "^FR-[0-9]{3}$",
+									"description": "Unikt ID för funktionskravet, t.ex. FR-001."
+								},
+								"title": {
+									"type": "string",
+									"description": "Kort rubrik."
+								},
+								"description": {
+									"type": "string",
+									"description": "Preciserad beskrivning (vad, för vem, varför)."
+								},
+								"priority": {
+									"type": "string",
+									"enum": [ "MUST", "SHOULD", "COULD", "WONT" ],
+									"description": "Prioritet för kravet."
+								},
+								"acceptance_criteria": {
+									"type": "array",
+									"items": {
+										"type": "string",
+										"description": "Verifierbart kriterium."
+									}
+								}
+							},
+							"required": [ "id", "title", "description", "priority", "acceptance_criteria" ],
+							"additionalProperties": false
+						}
+					},
+					"non_functional_requirements": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"id": {
+									"type": "string",
+									"pattern": "^NF-[0-9]{3}$",
+									"description": "Unikt ID för icke-funktionskravet, t.ex. NF-001."
+								},
+								"title": {
+									"type": "string",
+									"description": "Kort rubrik."
+								},
+								"description": {
+									"type": "string",
+									"description": "Tydlig formulering av kravet."
+								},
+								"category": {
+									"type": "string",
+									"enum": [
+										"Security",
+										"Performance",
+										"Availability",
+										"Scalability",
+										"Usability",
+										"Compliance",
+										"Maintainability",
+										"Observability",
+										"Accessibility",
+										"Reliability",
+										"Portability",
+										"Localization"
+									],
+									"description": "Kategori för icke-funktionskravet."
+								},
+								"metric": {
+									"type": "string",
+									"description": "Mätbar indikator, t.ex. 'p95 < 300 ms'."
+								},
+								"priority": {
+									"type": "string",
+									"enum": [ "MUST", "SHOULD", "COULD", "WONT" ],
+									"description": "Prioritet för kravet."
+								}
+							},
+							"required": [ "id", "title", "description", "category", "metric", "priority" ],
+							"additionalProperties": false
+						}
+					}
+				},
+				"required": [ "id", "name", "overview", "functional_requirements", "non_functional_requirements" ],
+				"additionalProperties": false
+			}
+		}
+	},
+	"required": [ "overall_description", "areas" ],
+	"additionalProperties": false,
+	"examples": [
+		{
+			"overall_description": "Kort sammanfattning av systemets syfte, primära användare och värdeflöden.",
+			"areas": [
+				{
+					"id": "A-001",
+					"name": "Namn på området",
+					"overview": "Kort beskrivning av ansvaret och avgränsningen.",
+					"functional_requirements": [
+						{
+							"id": "FR-001",
+							"title": "Kort rubrik",
+							"description": "Preciserad beskrivning (vad, för vem, varför).",
+							"priority": "MUST|SHOULD|COULD|WONT",
+							"acceptance_criteria": [
+								"Verifierbart kriterium 1",
+								"Verifierbart kriterium 2"
+							]
+						}
+					],
+					"non_functional_requirements": [
+						{
+							"id": "NF-001",
+							"title": "Kort rubrik",
+							"description": "Tydlig formulering av kravet.",
+							"category": "Security|Performance|Availability|Scalability|Usability|Compliance|Maintainability|Observability|Accessibility|Reliability|Portability|Localization",
+							"metric": "Mätbar indikator, t.ex. 'p95 < 300 ms'.",
+							"priority": "MUST|SHOULD|COULD|WONT"
+						}
+					]
+				}
+			]
+		}
+	]
+}

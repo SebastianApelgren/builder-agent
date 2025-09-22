@@ -1,0 +1,798 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:retendo:db_builder.schema.json",
+  "title": "Builder AI Database Model",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "applications"
+  ],
+  "properties": {
+    "_id": {
+      "type": "string",
+      "readOnly": true,
+      "description": "JSONPath-liknande referens som används i filen. Får aldrig ändras. För nya objekt ska JSONPath-referensen skapas upp med start på första objektet. Värdet som står i egenskapen \"_primary_key\" ska användas för att identifiera varje enskilt objekt."
+    },
+    "_cmd": {
+      "type": "string",
+      "description": "Tillåtna värden och innebörd:\n- \"none\": Betyder att objektet inte har ändrats. Inga egenskaper har ändrats. Gäller inte arrayer som ingår i objektet.\n- \"deleted\": Betyder att objektet och alla dess delar har flaggats för borttagning.\n- \"updated\": Betyder att en eller flera egenskaper på objektet har ändrats. Gäller inte arrayer som ingår i objektet.\n- \"created\": Betyder att objektet i sin helhet har skapats/är nytt och har lagts till."
+    },
+    "key": {
+      "type": "string",
+      "readOnly": true,
+      "description": "Unikt extern id-sträng. Får aldrig ändras. Ny objekt ska ha blankt värde."
+    },
+    "uid": {
+      "type": "integer",
+      "readOnly": true,
+      "description": "Unikt ID-nummer. Får aldrig ändras. Ny objekt ska ha värdet 0."
+    },
+    "applications": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Application"
+      },
+      "minItems": 1,
+      "description": "En lista av applikationer. Det finns alltid bara en applikation. Flera/nya applikationer får inte läggas till."
+    }
+  },
+  "$defs": {
+    "IdRef": {
+      "description": "JSONPath-liknande referens som används i filen. Får aldrig ändras. För nya objekt ska JSONPath-referensen skapas upp med start på första objektet och traversera ner tills du kommer till aktuellt objekt. Värdet som står i egenskapen \"_primary_key\" ska användas för att identifiera varje enskilt objekt.",
+      "type": "string",
+      "pattern": "^\\$\\.[\\s\\S]*$"
+    },
+    "LocalizedLabel": {
+      "type": "object",
+      "description": "Ledtexter per språkkod, t.ex. \"sv\" eller \"en-US\".",
+      "patternProperties": {
+        "^[a-z]{2}(-[A-Z]{2})?$": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CommonMeta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "_id": {
+          "type": "string",
+          "description": "JSONPath-liknande referens som används i filen. Får aldrig ändras för befintliga objekt. För nya objekt ska JSONPath-referensen skapas upp med start på första objektet. Värdet som står i egenskapen \"_primary_key\" ska användas för att identifiera varje enskilt objekt."
+        },
+        "_cmd": {
+          "type": "string",
+          "description": "Tillåtna värden och innebörd:\n- \"none\": Betyder att objektet inte har ändrats. Inga egenskaper har ändrats. Gäller inte arrayer som ingår i objektet.\n- \"deleted\": Betyder att objektet och alla dess delar har flaggats för borttagning.\n- \"updated\": Betyder att en eller flera egenskaper objektet har ändrats. Gäller inte arrayer som ingår i objektet.\n- \"created\": Betyder att objektet i sin helhet har skapats/är nytt och har lagts till."
+        },
+        "uid": {
+          "type": "integer",
+          "readOnly": true,
+          "description": "Unikt ID-nummer. Ny objekt ska ha värdet 0."
+        },
+        "key": {
+          "type": "string",
+          "readOnly": true,
+          "description": "Unikt extern id-sträng. Får aldrig ändras. Ny objekt ska ha blankt värde."
+        },
+        "description": {
+          "type": "string",
+          "description": "Beskrivning av objektet."
+        }
+      },
+      "required": [
+        "_id",
+        "_cmd",
+        "uid",
+        "key"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "_cmd": {
+                "const": "created"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "uid": {
+                "const": 0
+              },
+              "key": {
+                "const": ""
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Application": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonMeta"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Är en applikation som innehåller en meta-beskrivning av hela applikationer.",
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/Namn"
+            },
+            "_primary_key": {
+              "$ref": "#/$defs/_primary_key"
+            },
+            "db_groups": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/DBGroup"
+              },
+              "description": "0..* många databasgrupper."
+            }
+          },
+          "required": [
+            "name",
+            "db_groups"
+          ]
+        }
+      ]
+    },
+    "DBGroup": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonMeta"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "En grupp av klasser som hör till samma domän eller område.",
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/Namn"
+            },
+            "_primary_key": {
+              "$ref": "#/$defs/_primary_key"
+            },
+            "db_classes": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/DBClass"
+              },
+              "description": "0..* många klasser."
+            }
+          },
+          "required": [
+            "name",
+            "db_classes"
+          ]
+        }
+      ]
+    },
+    "DBClass": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonMeta"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "En klass i objektorienterat hänseende. En klass som innehåller attribut, relationer och kluster.",
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/Namn",
+              "pattern": "^[A-Z][a-zA-Z0-9]*$",
+              "description": "Namnet ska alltid vara på engelska och följa PascalCase (stor bokstav först, varje ord/stavelse inleds med stor bokstav, inga mellanslag eller skiljetecken)."
+            },
+            "_primary_key": {
+              "$ref": "#/$defs/_primary_key"
+            },
+            "own_segment": {
+              "type": "boolean",
+              "description": "Anger att instanser av klassen ska ha ett eget segment i databasen. Används för att partitionera data i databasen för optimerad åtkomst."
+            },
+            "own_cluster": {
+              "type": "boolean",
+              "description": "Anger att instanser av klassen ska ha ett eget kluster i databasen. Används för att partitionera data i databasen för optimerad åtkomst."
+            },
+            "clusters": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/DBCluster"
+              },
+              "description": "0..* kluster. "
+            },
+            "attributes": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/DBAttribute"
+              },
+              "description": "0..* attribut."
+            },
+            "out_relations": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/IdRef"
+                  },
+                  {
+                    "$ref": "#/$defs/DBRelation"
+                  }
+                ]
+              },
+              "description": "0..* utgående relationer."
+            },
+            "in_relations": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/IdRef"
+                  },
+                  {
+                    "$ref": "#/$defs/DBRelation"
+                  }
+                ]
+              },
+              "description": "0..* många JSONPath-liknande referenser till relationer (DBRelation)"
+            }
+          },
+          "required": [
+            "name"
+          ]
+        }
+      ]
+    },
+    "DBCluster": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonMeta"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Ett kluster grupperar attribut och relationer. Används för partitionering av data i databasen i syfte att optimera lagringen och prestandan. I ett kluster läggs attribute och relationer som hör i hop och som inte utgär den centrala/viktigaste information när en instans av klassen ska hämtas från databasen.",
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/Namn",
+              "pattern": "^[A-Z][a-zA-Z0-9]*$",
+              "description": "Namnet ska alltid vara på engelska och följa PascalCase (stor bokstav först, varje ord/stavelse inleds med stor bokstav, inga mellanslag eller skiljetecken)."
+            },
+            "_primary_key": {
+              "$ref": "#/$defs/_primary_key"
+            },
+            "attributes": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/IdRef"
+              },
+              "uniqueItems": true,
+              "description": "0..* JSONPath-liknande referenser till attribut (DBAttribute) för klassen."
+            },
+            "out_relations": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/IdRef"
+              },
+              "description": "0..* JSONPath-liknande referenser till relationer (DBRelation). Det skall alltid finnas en referens tillbaka till detta klustrer som ligger i egenskapen 'out_cluster'. Viktigt att allt kontrollera detta vid ändringar. "
+            },
+            "in_relations": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/IdRef"
+              },
+              "description": "0..* JSONPath-liknande referenser till relationer (DBRelation). Det skall alltid finnas en referens tillbaka till detta klustrer som ligger i egenskapen 'in_cluster'. Viktigt att allt kontrollera detta vid ändringar."
+            }
+          },
+          "required": [
+            "name"
+          ]
+        }
+      ]
+    },
+    "DBAttribute": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonMeta"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Ett attribut på klassen.",
+          "properties": {
+            "type": {
+              "type": "integer",
+              "enum": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              "description": "Datatyp på attributet. 0=smallint, 1=long, 2=long long, 3=float, 4=double, 5=numeric, 6=char, 7=varchar, 8=text, 9=text (lang), 10=boolean, 11=date, 12=datetime, 13=intervall, 14=array(long), 15=array(long long), 16=array(double), 17=json, 18=xml, 19=binary, 20=file."
+            },
+            "name": {
+              "$ref": "#/$defs/Namn",
+              "pattern": "^[A-Z][a-zA-Z0-9]*$",
+              "description": "Namnet ska alltid vara på engelska och följa PascalCase (stor bokstav först, varje ord/stavelse inleds med stor bokstav, inga mellanslag eller skiljetecken)."
+            },
+            "_primary_key": {
+              "$ref": "#/$defs/_primary_key"
+            },
+            "cluster": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/IdRef"
+                },
+                {
+                  "type": "string",
+                  "maxLength": 0
+                }
+              ],
+              "description": "JSONPath-liknande referens till det kluster (DBCluster) där attributet ingår, eller tom sträng om inget kluster."
+            },
+            "default_string": {
+              "type": "string",
+              "description": "Defaultvärde om attributets typ är strängbaserad (t.ex. char/varchar/text/json/xml)."
+            },
+            "default_bool": {
+              "type": "boolean",
+              "description": "Defaultvärde om attributets typ är boolean."
+            },
+            "default_long": {
+              "type": "integer",
+              "description": "Defaultvärde om attributets typ är heltal (long/long long) eller integer-vektor."
+            },
+            "default_double": {
+              "type": "number",
+              "description": "Defaultvärde om attributets typ är flyttal (float/double) eller double-vektor."
+            },
+            "is_name": {
+              "type": "boolean",
+              "description": "Anger om attributet används för att namnge (identifiera) en instans för användaren (t.ex. Project.name)."
+            },
+            "numeric_length": {
+              "type": "integer",
+              "description": "För numeric: totalt antal siffror inklusive decimaler."
+            },
+            "numeric_decimals": {
+              "type": "integer",
+              "description": "För numeric: antal decimaler."
+            },
+            "size": {
+              "type": "integer",
+              "description": "För strängtyper: max antal tecken som ryms i strängen."
+            },
+            "is_primary_key": {
+              "type": "boolean",
+              "description": "Anger att attributet unikt identifierar en instans av klassen."
+            },
+            "label": {
+              "$ref": "#/$defs/LocalizedLabel",
+              "description": "Ledtext för attributet som visas för användare. Kan finnas på flera språk."
+            },
+            "enums": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/DBEnum"
+              },
+              "description": "0..* fördefinierad värden för attributet."
+            },
+            "description": {
+              "type": "string",
+              "description": "Ett attribut på klassen."
+            }
+          },
+          "required": [
+            "name",
+            "type"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "enum": [
+                      6,
+                      7,
+                      8,
+                      9,
+                      17,
+                      18
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "default_bool"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "default_long"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "default_double"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "const": 10
+                  }
+                }
+              },
+              "then": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "default_string"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "default_long"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "default_double"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "enum": [
+                      1,
+                      2,
+                      14,
+                      15
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "default_string"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "default_bool"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "default_double"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "enum": [
+                      3,
+                      4,
+                      16
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "default_string"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "default_bool"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "default_long"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "_cmd": {
+                    "const": "created"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "const": 6
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "DBEnum": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonMeta"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "title": "Enumvärde",
+          "description": "Ett enum-värde som ett attribut i en klass kan ha.",
+          "properties": {
+            "label": {
+              "$ref": "#/$defs/LocalizedLabel",
+              "description": "Ledtext(er) för enum-värdet, per språk."
+            },
+            "value": {
+              "type": "string",
+              "description": "Värdet på enum som sparas i databasen."
+            },
+            "description": {
+              "type": "string",
+              "description": "En beskrivning av enum-värdet."
+            },
+            "code_label": {
+              "type": "string",
+              "description": "Extern kod för enum-värdet."
+            }
+          },
+          "required": [
+            "label",
+            "value"
+          ]
+        }
+      ]
+    },
+    "DBRelation": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonMeta"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "out_name": {
+              "required": true,
+              "type": "string",
+              "description": "Tekniskt namn på den utgående relationen. Syns inte för användaren. Namnet ska alltid vara på engelska och följa PascalCase (stor bokstav först, varje ord/stavelse inleds med stor bokstav, inga mellanslag eller skiljetecken).",
+              "pattern": "^[A-Z][a-zA-Z0-9]*$"
+            },
+            "_primary_key": {
+              "$ref": "#/$defs/_primary_key"
+            },
+            "out_cardinality": {
+              "type": "integer",
+              "description": "Anger kardinaliteten på den utgående relationen.\n0 = '0..1' (högst en instans)\n1 = '0..*' (noll eller flera instanser)",
+              "enum": [
+                0,
+                1
+              ]
+            },
+            "out_can_create_by": {
+              "type": "boolean",
+              "description": "Anger att instanser av den klass som out-relationen pekar på kan skapa via relationen. "
+            },
+            "out_is_component": {
+              "type": "boolean",
+              "description": "Betyder att relationen är 'Component' enligt UML. "
+            },
+            "out_label": {
+              "$ref": "#/$defs/LocalizedLabel",
+              "description": "Ledtext(er) för den utgående relationen. Benämning som visas för användaren, per språk."
+            },
+            "out_description": {
+              "type": "string",
+              "description": "Beskrivning av den utgående relation och vad dess syfte är. "
+            },
+            "in_name": {
+              "required": true,
+              "type": "string",
+              "description": "Tekniskt namn på den inkommande relationen. Syns inte för användaren. Namnet ska alltid vara på engelska och följa PascalCase (stor bokstav först, varje ord/stavelse inleds med stor bokstav, inga mellanslag eller skiljetecken).",
+              "pattern": "^[A-Z][a-zA-Z0-9]*$"
+            },
+            "in_cardinality": {
+              "type": "integer",
+              "description": "Anger kardinaliteten på den ingående relationen.\n0 = '0..1' (högst en instans)\n1 = '0..*' (noll eller flera instanser)",
+              "enum": [
+                0,
+                1
+              ]
+            },
+            "in_is_parent": {
+              "type": "boolean",
+              "description": "Anger att den ingående relation pekar ut 'ägaren' för instansen. Används för att veta hur man navigerar 'upp' i objekthierarkin."
+            },
+            "in_label": {
+              "$ref": "#/$defs/LocalizedLabel",
+              "description": "Ledtext(er) för den utgående relationen. Benämning som visas för användaren, per språk."
+            },
+            "in_description": {
+              "type": "string",
+              "description": "Beskrivning av den ingpende relation och vad dess syfte är."
+            },
+            "out_class": {
+              "description": "JSONPath-liknande referens till den klass som den utgående relationen pekar på.",
+              "required": true,
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/IdRef"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "out_cluster": {
+              "description": "JSONPath-liknande referens till det kluster (DBCluster) där attributet ingår, eller tom sträng om inget kluster.",
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/IdRef"
+                },
+                {
+                  "type": "string",
+                  "maxLength": 0
+                }
+              ]
+            },
+            "in_class": {
+              "description": "JSONPath-liknande referens till den klass som den ingående relationen pekar på.",
+              "required": true,
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/IdRef"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "in_cluster": {
+              "description": "JSONPath-liknande referens till det kluster som ingående relationen kan tillhöra. Kan vara blankt om relationen inte tillhör något kluster.",
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/IdRef"
+                },
+                {
+                  "type": "string",
+                  "maxLength": 0
+                }
+              ]
+            }
+          },
+          "required": [
+            "out_name",
+            "in_name"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "_cmd": {
+                    "const": "created"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "in_cardinality",
+                  "in_is_parent",
+                  "out_can_create_by",
+                  "out_cardinality",
+                  "out_is_component"
+                ],
+                "properties": {
+                  "out_cardinality": {
+                    "const": 1
+                  },
+                  "out_can_create_by": {
+                    "const": false
+                  },
+                  "out_is_component": {
+                    "const": false
+                  },
+                  "in_cardinality": {
+                    "const": 0
+                  },
+                  "in_is_parent": {
+                    "const": false
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "_cmd": {
+                    "const": "created"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "in_cardinality",
+                  "out_cardinality"
+                ],
+                "properties": {
+                  "out_cardinality": {
+                    "const": 1
+                  },
+                  "in_cardinality": {
+                    "const": 0
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "Namn": {
+      "type": "string",
+      "pattern": "^[a-zA-Z][a-zA-Z0-9_]*$",
+      "minLength": 1,
+      "description": ""
+    },
+    "_primary_key": {
+      "type": "string",
+      "readOnly": true,
+      "description": "Anger vilken egenskap på objekt som används för att unikt identifiera objektet. Används för att skapa den JSONPath-liknande referensen."
+    }
+  }
+}

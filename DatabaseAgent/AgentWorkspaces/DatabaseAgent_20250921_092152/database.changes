@@ -1,0 +1,347 @@
+{
+  "changes": [
+    {
+      "timestamp": "2025-09-21T09:29:06.988Z",
+      "change_type": "application_with_groups_created",
+      "details": "Created application \u0027ProjectManagement\u0027 with 8 empty groups: Projects, People, Roles, Resources, Planning, Financials, Risks, Documents",
+      "metadata": {
+        "app_name": "ProjectManagement",
+        "groups_count": 8,
+        "group_names": [
+          "Projects",
+          "People",
+          "Roles",
+          "Resources",
+          "Planning",
+          "Financials",
+          "Risks",
+          "Documents"
+        ]
+      },
+      "operations": [
+        {
+          "operation_type": "create",
+          "target_type": "application",
+          "target_id": "ProjectManagement",
+          "target_name": "ProjectManagement",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created application \u0027ProjectManagement\u0027"
+        },
+        {
+          "operation_type": "create",
+          "target_type": "group",
+          "target_id": "Projects",
+          "target_name": "Projects",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created group \u0027Projects\u0027 in application \u0027ProjectManagement\u0027"
+        },
+        {
+          "operation_type": "create",
+          "target_type": "group",
+          "target_id": "People",
+          "target_name": "People",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created group \u0027People\u0027 in application \u0027ProjectManagement\u0027"
+        },
+        {
+          "operation_type": "create",
+          "target_type": "group",
+          "target_id": "Roles",
+          "target_name": "Roles",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created group \u0027Roles\u0027 in application \u0027ProjectManagement\u0027"
+        },
+        {
+          "operation_type": "create",
+          "target_type": "group",
+          "target_id": "Resources",
+          "target_name": "Resources",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created group \u0027Resources\u0027 in application \u0027ProjectManagement\u0027"
+        },
+        {
+          "operation_type": "create",
+          "target_type": "group",
+          "target_id": "Planning",
+          "target_name": "Planning",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created group \u0027Planning\u0027 in application \u0027ProjectManagement\u0027"
+        },
+        {
+          "operation_type": "create",
+          "target_type": "group",
+          "target_id": "Financials",
+          "target_name": "Financials",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created group \u0027Financials\u0027 in application \u0027ProjectManagement\u0027"
+        },
+        {
+          "operation_type": "create",
+          "target_type": "group",
+          "target_id": "Risks",
+          "target_name": "Risks",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created group \u0027Risks\u0027 in application \u0027ProjectManagement\u0027"
+        },
+        {
+          "operation_type": "create",
+          "target_type": "group",
+          "target_id": "Documents",
+          "target_name": "Documents",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created group \u0027Documents\u0027 in application \u0027ProjectManagement\u0027"
+        }
+      ]
+    },
+    {
+      "timestamp": "2025-09-21T09:29:07.034Z",
+      "change_type": "content_added_to_group",
+      "details": "Added 1 classes with full content to group \u0027Projects\u0027: Project",
+      "metadata": {
+        "app_name": "ProjectManagement",
+        "group_name": "Projects",
+        "classes_added": [
+          "Project"
+        ],
+        "total_classes": 1,
+        "total_attributes": 7,
+        "total_relations": 14,
+        "total_clusters": 0
+      },
+      "operations": [
+        {
+          "operation_type": "create",
+          "target_type": "class",
+          "target_id": "Project",
+          "target_name": "Project",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created class \u0027Project\u0027 in group \u0027Projects\u0027"
+        }
+      ]
+    },
+    {
+      "timestamp": "2025-09-21T09:29:07.057Z",
+      "change_type": "content_added_to_group",
+      "details": "Added 1 classes with full content to group \u0027People\u0027: Person",
+      "metadata": {
+        "app_name": "ProjectManagement",
+        "group_name": "People",
+        "classes_added": [
+          "Person"
+        ],
+        "total_classes": 1,
+        "total_attributes": 3,
+        "total_relations": 0,
+        "total_clusters": 0
+      },
+      "operations": [
+        {
+          "operation_type": "create",
+          "target_type": "class",
+          "target_id": "Person",
+          "target_name": "Person",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created class \u0027Person\u0027 in group \u0027People\u0027"
+        }
+      ]
+    },
+    {
+      "timestamp": "2025-09-21T09:29:07.067Z",
+      "change_type": "content_added_to_group",
+      "details": "Added 2 classes with full content to group \u0027Roles\u0027: Role, ProjectRoleAssignment",
+      "metadata": {
+        "app_name": "ProjectManagement",
+        "group_name": "Roles",
+        "classes_added": [
+          "Role",
+          "ProjectRoleAssignment"
+        ],
+        "total_classes": 2,
+        "total_attributes": 4,
+        "total_relations": 6,
+        "total_clusters": 0
+      },
+      "operations": [
+        {
+          "operation_type": "create",
+          "target_type": "class",
+          "target_id": "Role",
+          "target_name": "Role",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created class \u0027Role\u0027 in group \u0027Roles\u0027"
+        },
+        {
+          "operation_type": "create",
+          "target_type": "class",
+          "target_id": "ProjectRoleAssignment",
+          "target_name": "ProjectRoleAssignment",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created class \u0027ProjectRoleAssignment\u0027 in group \u0027Roles\u0027"
+        }
+      ]
+    },
+    {
+      "timestamp": "2025-09-21T09:29:07.078Z",
+      "change_type": "content_added_to_group",
+      "details": "Added 2 classes with full content to group \u0027Resources\u0027: Resource, ResourceAllocation",
+      "metadata": {
+        "app_name": "ProjectManagement",
+        "group_name": "Resources",
+        "classes_added": [
+          "Resource",
+          "ResourceAllocation"
+        ],
+        "total_classes": 2,
+        "total_attributes": 6,
+        "total_relations": 6,
+        "total_clusters": 0
+      },
+      "operations": [
+        {
+          "operation_type": "create",
+          "target_type": "class",
+          "target_id": "Resource",
+          "target_name": "Resource",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created class \u0027Resource\u0027 in group \u0027Resources\u0027"
+        },
+        {
+          "operation_type": "create",
+          "target_type": "class",
+          "target_id": "ResourceAllocation",
+          "target_name": "ResourceAllocation",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created class \u0027ResourceAllocation\u0027 in group \u0027Resources\u0027"
+        }
+      ]
+    },
+    {
+      "timestamp": "2025-09-21T09:29:07.091Z",
+      "change_type": "content_added_to_group",
+      "details": "Added 1 classes with full content to group \u0027Planning\u0027: Task",
+      "metadata": {
+        "app_name": "ProjectManagement",
+        "group_name": "Planning",
+        "classes_added": [
+          "Task"
+        ],
+        "total_classes": 1,
+        "total_attributes": 5,
+        "total_relations": 4,
+        "total_clusters": 0
+      },
+      "operations": [
+        {
+          "operation_type": "create",
+          "target_type": "class",
+          "target_id": "Task",
+          "target_name": "Task",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created class \u0027Task\u0027 in group \u0027Planning\u0027"
+        }
+      ]
+    },
+    {
+      "timestamp": "2025-09-21T09:29:07.104Z",
+      "change_type": "content_added_to_group",
+      "details": "Added 1 classes with full content to group \u0027Financials\u0027: Budget",
+      "metadata": {
+        "app_name": "ProjectManagement",
+        "group_name": "Financials",
+        "classes_added": [
+          "Budget"
+        ],
+        "total_classes": 1,
+        "total_attributes": 4,
+        "total_relations": 2,
+        "total_clusters": 0
+      },
+      "operations": [
+        {
+          "operation_type": "create",
+          "target_type": "class",
+          "target_id": "Budget",
+          "target_name": "Budget",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created class \u0027Budget\u0027 in group \u0027Financials\u0027"
+        }
+      ]
+    },
+    {
+      "timestamp": "2025-09-21T09:29:07.124Z",
+      "change_type": "content_added_to_group",
+      "details": "Added 1 classes with full content to group \u0027Risks\u0027: Risk",
+      "metadata": {
+        "app_name": "ProjectManagement",
+        "group_name": "Risks",
+        "classes_added": [
+          "Risk"
+        ],
+        "total_classes": 1,
+        "total_attributes": 8,
+        "total_relations": 2,
+        "total_clusters": 0
+      },
+      "operations": [
+        {
+          "operation_type": "create",
+          "target_type": "class",
+          "target_id": "Risk",
+          "target_name": "Risk",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created class \u0027Risk\u0027 in group \u0027Risks\u0027"
+        }
+      ]
+    },
+    {
+      "timestamp": "2025-09-21T09:29:07.159Z",
+      "change_type": "content_added_to_group",
+      "details": "Added 1 classes with full content to group \u0027Documents\u0027: Document",
+      "metadata": {
+        "app_name": "ProjectManagement",
+        "group_name": "Documents",
+        "classes_added": [
+          "Document"
+        ],
+        "total_classes": 1,
+        "total_attributes": 6,
+        "total_relations": 2,
+        "total_clusters": 0
+      },
+      "operations": [
+        {
+          "operation_type": "create",
+          "target_type": "class",
+          "target_id": "Document",
+          "target_name": "Document",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created class \u0027Document\u0027 in group \u0027Documents\u0027"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "created": "2025-09-21T09:21:52.783Z",
+    "version": "2.0.0",
+    "workspace": "C:\\Users\\Sebastian Apelgren\\code\\builder-agent\\DatabaseAgent\\AgentWorkspaces\\DatabaseAgent_20250921_092152"
+  }
+}

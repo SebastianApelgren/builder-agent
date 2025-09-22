@@ -1,0 +1,105 @@
+appsettings.json
+
+# Build results
+bin/
+obj/
+[Bb]uild/
+[Ll]og/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+
+# Visual Studio cache files
+.vs/
+*.dbmdl
+*.dbproj.schemaview
+
+# User-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Auto-generated files
+*.ncb
+*.opendb
+*.VC.db
+*.VC.VC.opendb
+
+# Temporary files
+*.tmp
+*.log
+*.vspscc
+*.vssscc
+*_i.c
+*_p.c
+*.ilk
+*.meta
+*.obj
+*.pch
+*.pdb
+*.pgc
+*.pgd
+*.rsp
+*.sbr
+*.tlb
+*.tli
+*.tlh
+*.tmp
+*.tmp_proj
+*.log
+*.vspscc
+*.cachefile
+*.svclog
+*.scc
+
+# NuGet packages
+*.nupkg
+*.snupkg
+# Ignore package folders
+**/packages/*
+# Except build/ source/ .props and .targets files
+!**/packages/build/
+!**/packages/repositories.config
+
+# Microsoft Azure build output
+csx/
+*.build.csdef
+
+# Windows image file caches
+Thumbs.db
+ehthumbs.db
+
+# IIS Express
+. vs/
+
+# Rider
+.idea/
+*.sln.iml
+
+# DotCover
+.idea/.idea.DotSettings
+
+# Resharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+
+# DotNetCore
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# StyleCop
+StyleCopReport.xml
+
+# Others
+*.db
+*.DS_Store
+*.sql
+*.sqlite
+
+# VS Code settings
+.vscode/

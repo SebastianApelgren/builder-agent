@@ -1,0 +1,68 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36408.4
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Abstractions", "Abstractions\Abstractions.csproj", "{9354223D-454C-4171-9198-2995CA983EA3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DatabaseAgent", "DatabaseAgent\DatabaseAgent.csproj", "{324DF54F-0A51-48A8-8B26-A7DA6CE6F95D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RequirementsAgent", "RequirementsAgent\RequirementsAgent.csproj", "{5B77EB0C-A869-4D7C-8D1A-746F0AD39659}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9354223D-454C-4171-9198-2995CA983EA3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9354223D-454C-4171-9198-2995CA983EA3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9354223D-454C-4171-9198-2995CA983EA3}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{9354223D-454C-4171-9198-2995CA983EA3}.Debug|x64.Build.0 = Debug|Any CPU
+		{9354223D-454C-4171-9198-2995CA983EA3}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{9354223D-454C-4171-9198-2995CA983EA3}.Debug|x86.Build.0 = Debug|Any CPU
+		{9354223D-454C-4171-9198-2995CA983EA3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9354223D-454C-4171-9198-2995CA983EA3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9354223D-454C-4171-9198-2995CA983EA3}.Release|x64.ActiveCfg = Release|Any CPU
+		{9354223D-454C-4171-9198-2995CA983EA3}.Release|x64.Build.0 = Release|Any CPU
+		{9354223D-454C-4171-9198-2995CA983EA3}.Release|x86.ActiveCfg = Release|Any CPU
+		{9354223D-454C-4171-9198-2995CA983EA3}.Release|x86.Build.0 = Release|Any CPU
+		{324DF54F-0A51-48A8-8B26-A7DA6CE6F95D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{324DF54F-0A51-48A8-8B26-A7DA6CE6F95D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{324DF54F-0A51-48A8-8B26-A7DA6CE6F95D}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{324DF54F-0A51-48A8-8B26-A7DA6CE6F95D}.Debug|x64.Build.0 = Debug|Any CPU
+		{324DF54F-0A51-48A8-8B26-A7DA6CE6F95D}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{324DF54F-0A51-48A8-8B26-A7DA6CE6F95D}.Debug|x86.Build.0 = Debug|Any CPU
+		{324DF54F-0A51-48A8-8B26-A7DA6CE6F95D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{324DF54F-0A51-48A8-8B26-A7DA6CE6F95D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{324DF54F-0A51-48A8-8B26-A7DA6CE6F95D}.Release|x64.ActiveCfg = Release|Any CPU
+		{324DF54F-0A51-48A8-8B26-A7DA6CE6F95D}.Release|x64.Build.0 = Release|Any CPU
+		{324DF54F-0A51-48A8-8B26-A7DA6CE6F95D}.Release|x86.ActiveCfg = Release|Any CPU
+		{324DF54F-0A51-48A8-8B26-A7DA6CE6F95D}.Release|x86.Build.0 = Release|Any CPU
+		{5B77EB0C-A869-4D7C-8D1A-746F0AD39659}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5B77EB0C-A869-4D7C-8D1A-746F0AD39659}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5B77EB0C-A869-4D7C-8D1A-746F0AD39659}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{5B77EB0C-A869-4D7C-8D1A-746F0AD39659}.Debug|x64.Build.0 = Debug|Any CPU
+		{5B77EB0C-A869-4D7C-8D1A-746F0AD39659}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{5B77EB0C-A869-4D7C-8D1A-746F0AD39659}.Debug|x86.Build.0 = Debug|Any CPU
+		{5B77EB0C-A869-4D7C-8D1A-746F0AD39659}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5B77EB0C-A869-4D7C-8D1A-746F0AD39659}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5B77EB0C-A869-4D7C-8D1A-746F0AD39659}.Release|x64.ActiveCfg = Release|Any CPU
+		{5B77EB0C-A869-4D7C-8D1A-746F0AD39659}.Release|x64.Build.0 = Release|Any CPU
+		{5B77EB0C-A869-4D7C-8D1A-746F0AD39659}.Release|x86.ActiveCfg = Release|Any CPU
+		{5B77EB0C-A869-4D7C-8D1A-746F0AD39659}.Release|x86.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {8A89F02E-5F2E-4C83-8608-5B0EC7C1382A}
+	EndGlobalSection
+	GlobalSection(StartupProject) = preSolution
+		{324DF54F-0A51-48A8-8B26-A7DA6CE6F95D} = DatabaseAgent
+	EndGlobalSection
+EndGlobal
