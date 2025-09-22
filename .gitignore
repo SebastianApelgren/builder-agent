@@ -1,4 +1,8 @@
 appsettings.json
+AgentWorkspaces/*
+!AgentWorkspaces/.gitkeep
+
+
 
 # Build results
 bin/
