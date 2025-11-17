@@ -293,13 +293,7 @@ public class OpenAIProvider : ILLMProvider
             if (File.Exists(systemPromptPath))
             {
                 var promptContent = File.ReadAllText(systemPromptPath);
-                // Remove markdown formatting for plain text use
-                return promptContent
-                    .Replace("# ", "")
-                    .Replace("## ", "")
-                    .Replace("### ", "")
-                    .Replace("**", "")
-                    .Replace("*", "");
+                return promptContent;
             }
             else
             {
