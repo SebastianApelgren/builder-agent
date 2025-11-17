@@ -18,7 +18,6 @@ public class DatabaseAgent : BaseAgent
     public DatabaseAgent(
         ILLMProvider llmProvider,
         IContextManager contextManager,
-        IExecutionState executionState,
         WorkspaceService workspaceService,
         DatabaseFileService fileService,
         ChangeLogService changeLogService,
@@ -27,7 +26,7 @@ public class DatabaseAgent : BaseAgent
         SessionHistoryManager sessionHistory,
         ToolCallLoggingService toolCallLogger,
         OpenAIConfig config) 
-        : base(llmProvider, contextManager, executionState)
+        : base(llmProvider, contextManager)
     {
         _sessionHistory = sessionHistory;
         _toolCallLogger = toolCallLogger;
@@ -48,9 +47,6 @@ public class DatabaseAgent : BaseAgent
         // Initialize workspace
         workspaceService.InitializeDatabase();
     }
-
-    public override string Id => "database-agent";
-    public override string Name => "DatabaseAgent";
 
     public override async Task<AgentResult> ProcessAsync(AgentInput input, CancellationToken cancellationToken = default)
     {
@@ -122,11 +118,7 @@ public class DatabaseAgent : BaseAgent
                 }
             }
 
-            // Update context after tool calls
-            if (toolResults.Any())
-            {
-                await ((DatabaseAgentContextManager)_contextManager).UpdateContextAfterToolCallsAsync(executionId, toolResults);
-            }
+            // Context is rebuilt each call; no post-update needed
 
             // Check if all tool calls were successful
             var allSuccessful = toolResults.All(r => r.Success);
@@ -176,16 +168,6 @@ public class DatabaseAgent : BaseAgent
         }
     }
 
-    public override Task<AgentCapabilities> GetCapabilitiesAsync()
-    {
-        return Task.FromResult(new AgentCapabilities
-        {
-            AvailableTools = _tools.Select(t => t.Name).ToList(),
-            MaxContextTokens = 128000,
-            SupportedLanguages = new[] { "sv", "en" }
-        });
-    }
-
     public override Task<IEnumerable<ITool>> GetToolsAsync()
     {
         return Task.FromResult(_tools.AsEnumerable());
@@ -228,7 +210,7 @@ public class DatabaseAgent : BaseAgent
                 var errorInfo = new List<string> { messageContent, "\nFöljande operationer misslyckades:" };
                 foreach (var result in failedTools)
                 {
-                    errorInfo.Add($"❌ {result.ToolName}: {result.Error}");
+                    errorInfo.Add($"[FAIL] {result.ToolName}: {result.Error}");
                 }
                 messageContent = string.Join("\n", errorInfo);
             }
@@ -253,7 +235,7 @@ public class DatabaseAgent : BaseAgent
             response.Add("\nFöljande operationer misslyckades:");
             foreach (var result in failedTools)
             {
-                response.Add($"❌ {result.ToolName}: {result.Error}");
+                response.Add($"[FAIL] {result.ToolName}: {result.Error}");
             }
         }
 
@@ -263,7 +245,7 @@ public class DatabaseAgent : BaseAgent
     private string GetUserFriendlyToolSummary(ToolResult result)
     {
         if (result.Data == null)
-            return "✅ Operation slutförd";
+            return "[OK] Operation slutförd";
 
         try
         {
@@ -280,12 +262,12 @@ public class DatabaseAgent : BaseAgent
                 "add_relations_to_class_tool" => GetAddRelationsSummary(dataDict ?? new Dictionary<string, object>()),
                 "add_clusters_to_class_tool" => GetAddClustersSummary(dataDict ?? new Dictionary<string, object>()),
                 "send_message_to_user_tool" => GetUserMessageSummary(dataDict ?? new Dictionary<string, object>()),
-                _ => "✅ Operation slutförd"
+                _ => "[OK] Operation slutförd"
             };
         }
         catch
         {
-            return "✅ Operation slutförd";
+            return "[OK] Operation slutförd";
         }
     }
 
@@ -297,9 +279,9 @@ public class DatabaseAgent : BaseAgent
         {
             var groupNamesList = JsonSerializer.Deserialize<List<string>>(groupNames.ToString() ?? "[]") ?? new List<string>();
             var groupsText = string.Join(", ", groupNamesList);
-            return $"✅ Skapade appen '{appName}' med {groupsCount} grupper: {groupsText}";
+            return $"[OK] Skapade appen '{appName}' med {groupsCount} grupper: {groupsText}";
         }
-        return "✅ Skapade appen";
+        return "[OK] Skapade appen";
     }
 
     private string GetAddContentSummary(Dictionary<string, object> data)
@@ -307,9 +289,9 @@ public class DatabaseAgent : BaseAgent
         if (data.TryGetValue("group_name", out var groupName) && 
             data.TryGetValue("classes_added", out var classesCount))
         {
-            return $"✅ Lade till {classesCount} klasser i gruppen '{groupName}'";
+            return $"[OK] Lade till {classesCount} klasser i gruppen '{groupName}'";
         }
-        return "✅ Lade till innehåll i grupp";
+        return "[OK] Lade till innehåll i grupp";
     }
 
     private string GetAddGroupSummary(Dictionary<string, object> data)
@@ -326,9 +308,9 @@ public class DatabaseAgent : BaseAgent
         if (data.TryGetValue("class_name", out var className) && 
             data.TryGetValue("attributes_added", out var attributesCount))
         {
-            return $"✅ Lade till {attributesCount} attribut till klassen '{className}'";
+            return $"[OK] Lade till {attributesCount} attribut till klassen '{className}'";
         }
-        return "✅ Lade till attribut till klass";
+        return "[OK] Lade till attribut till klass";
     }
 
     private string GetAddRelationsSummary(Dictionary<string, object> data)
@@ -336,9 +318,9 @@ public class DatabaseAgent : BaseAgent
         if (data.TryGetValue("class_name", out var className) && 
             data.TryGetValue("relations_added", out var relationsCount))
         {
-            return $"✅ Lade till {relationsCount} relationer till klassen '{className}'";
+            return $"[OK] Lade till {relationsCount} relationer till klassen '{className}'";
         }
-        return "✅ Lade till relationer till klass";
+        return "[OK] Lade till relationer till klass";
     }
 
     private string GetAddClustersSummary(Dictionary<string, object> data)
@@ -346,9 +328,9 @@ public class DatabaseAgent : BaseAgent
         if (data.TryGetValue("class_name", out var className) && 
             data.TryGetValue("clusters_added", out var clustersCount))
         {
-            return $"✅ Lade till {clustersCount} kluster till klassen '{className}'";
+            return $"[OK] Lade till {clustersCount} kluster till klassen '{className}'";
         }
-        return "✅ Lade till kluster till klass";
+        return "[OK] Lade till kluster till klass";
     }
 
     private string GetUserMessageSummary(Dictionary<string, object> data)
@@ -356,9 +338,9 @@ public class DatabaseAgent : BaseAgent
         if (data.TryGetValue("message", out var message))
         {
             // Return the actual message content from SendMessageToUserTool
-            return message.ToString() ?? "💬 Meddelande skickat";
+            return message.ToString() ?? "Meddelande skickat";
         }
-        return "💬 Meddelande skickat";
+        return "Meddelande skickat";
     }
 
     private string GetToolResultSummary(ToolResult result)

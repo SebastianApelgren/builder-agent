@@ -1,0 +1,173 @@
+{
+  "overall_description": "An app that aggregates and lists newly released large language models (LLMs) from leading AI labs, providing a timely catalog for developers, researchers, and AI enthusiasts to discover and track model releases.",
+  "areas": [
+    {
+      "id": "A-001",
+      "name": "LLM Catalog",
+      "overview": "User-facing listing of newly released LLMs with basic browsing capabilities.",
+      "functional_requirements": [
+        {
+          "id": "FR-001",
+          "title": "List new LLM releases",
+          "description": "End users can view a chronological list of newly released LLMs from leading AI labs.",
+          "priority": "MUST",
+          "acceptance_criteria": [
+            "The list displays at least the 50 most recent releases sorted by release date (newest first).",
+            "Each list item shows: model name, lab/publisher, release date (YYYY-MM-DD), and a source link.",
+            "Clicking the source link opens the official source in a new tab/window.",
+            "If no releases exist, an empty state message is shown."
+          ]
+        },
+        {
+          "id": "FR-001",
+          "title": "Filter releases by lab",
+          "description": "Users can filter the list to only show releases from selected labs.",
+          "priority": "SHOULD",
+          "acceptance_criteria": [
+            "A filter control lists all available labs.",
+            "Selecting one or more labs updates the list to only those labs.",
+            "Clearing the filter restores the full list."
+          ]
+        },
+        {
+          "id": "FR-001",
+          "title": "Search releases by model name",
+          "description": "Users can search for releases by typing part of the model name.",
+          "priority": "COULD",
+          "acceptance_criteria": [
+            "Entering a keyword filters the list to items whose model name contains the keyword (case-insensitive).",
+            "Clearing the search shows the full list."
+          ]
+        }
+      ],
+      "non_functional_requirements": [
+        {
+          "id": "NF-001",
+          "title": "Listing performance",
+          "description": "Listing releases should be fast for a smooth browsing experience.",
+          "category": "Performance",
+          "metric": "List API p95 latency \u003C= 300 ms for first page (20 items).",
+          "priority": "MUST"
+        },
+        {
+          "id": "NF-001",
+          "title": "Availability (catalog)",
+          "description": "Ensure the public listing is highly available for end users.",
+          "category": "Availability",
+          "metric": "Public listing pages/API monthly uptime \u003E= 99.5%.",
+          "priority": "SHOULD"
+        },
+        {
+          "id": "NF-001",
+          "title": "Accessibility (catalog)",
+          "description": "The catalog and its controls should be accessible.",
+          "category": "Accessibility",
+          "metric": "Meets WCAG 2.1 AA for list, filters, and search controls.",
+          "priority": "SHOULD"
+        },
+        {
+          "id": "NF-003",
+          "title": "Mobile app launch performance",
+          "description": "Ensure the mobile app opens quickly to the main catalog list on supported devices and networks.",
+          "category": "Performance",
+          "metric": "p95 cold start time \u003C= 2.5 s on supported mid-tier devices over Wi\u2011Fi or 4G for first contentful list view.",
+          "priority": "MUST"
+        },
+        {
+          "id": "NF-004",
+          "title": "Mobile usability standards",
+          "description": "Provide a touch-friendly experience for browsing, filtering, and searching releases in the mobile app.",
+          "category": "Usability",
+          "metric": "All interactive controls meet \u003E= 44x44 pt/dp touch target; primary actions (search, filter, open release) reachable within 1 tap from the home screen.",
+          "priority": "SHOULD"
+        },
+        {
+          "id": "NF-005",
+          "title": "Mobile accessibility compliance",
+          "description": "The mobile app should support platform accessibility features for the catalog list and controls.",
+          "category": "Accessibility",
+          "metric": "Passes screen reader audits on supported platforms; supports font scaling up to 200%; meets WCAG 2.1 AA contrast ratios.",
+          "priority": "SHOULD"
+        }
+      ]
+    },
+    {
+      "id": "A-002",
+      "name": "Source Ingestion",
+      "overview": "Fetch, normalize, and deduplicate LLM release information from leading labs\u0027 official sources.",
+      "functional_requirements": [
+        {
+          "id": "FR-002",
+          "title": "Fetch releases from lab sources",
+          "description": "The system periodically fetches new LLM release information from configured official sources for each lab.",
+          "priority": "MUST",
+          "acceptance_criteria": [
+            "A scheduler runs ingestion for each configured source at least every 30 minutes.",
+            "New releases create catalog entries with model name, lab, release date, and source URL.",
+            "Transient failures are retried up to 3 times per run.",
+            "Failures are logged with source identifier and error."
+          ]
+        },
+        {
+          "id": "FR-002",
+          "title": "Deduplicate releases across sources",
+          "description": "If the same release appears from multiple sources, only a single catalog entry is shown.",
+          "priority": "MUST",
+          "acceptance_criteria": [
+            "Only one catalog entry exists for the same lab and model name released within a 24-hour window.",
+            "Duplicates detected from multiple sources are merged into a single visible entry."
+          ]
+        },
+        {
+          "id": "FR-002",
+          "title": "Manage labs and source endpoints",
+          "description": "Maintainers can add, edit, or disable labs and their source endpoints without code changes.",
+          "priority": "SHOULD",
+          "acceptance_criteria": [
+            "A configuration interface exists to add/edit/remove labs and their source URLs.",
+            "Disabling a source prevents its ingestion on the next run.",
+            "Changes are effective on the next scheduled run without redeploy."
+          ]
+        },
+        {
+          "id": "FR-003",
+          "title": "Preconfigure initial labs and sources",
+          "description": "The system ships with preconfigured leading AI labs and their official source endpoints to enable ingestion immediately.",
+          "priority": "MUST",
+          "acceptance_criteria": [
+            "On first deployment, the configuration includes labs: OpenAI, Anthropic, Google DeepMind, Meta, Mistral, Cohere, xAI.",
+            "Each listed lab has at least one official source endpoint configured (e.g., blog/RSS/API repository).",
+            "The scheduled ingestion runs for these labs without additional setup.",
+            "Preconfigured labs and sources can be edited or disabled via the configuration interface."
+          ]
+        }
+      ],
+      "non_functional_requirements": [
+        {
+          "id": "NF-002",
+          "title": "Data freshness (ingestion)",
+          "description": "New releases should appear in the catalog shortly after being published by sources.",
+          "category": "Performance",
+          "metric": "p95 time from source publish detection to catalog visible \u003C= 60 minutes.",
+          "priority": "MUST"
+        },
+        {
+          "id": "NF-002",
+          "title": "Ingestion reliability",
+          "description": "Ingestion should complete successfully most of the time across all runs.",
+          "category": "Reliability",
+          "metric": "Daily ingestion job success rate \u003E= 99% across all scheduled runs.",
+          "priority": "SHOULD"
+        },
+        {
+          "id": "NF-002",
+          "title": "Observability (ingestion)",
+          "description": "Ingestion should be fully instrumented with logs and alerts.",
+          "category": "Observability",
+          "metric": "100% of ingestion runs emit logs with source, status, and counts; alert triggers within 5 minutes after 2 consecutive failures for a source.",
+          "priority": "SHOULD"
+        }
+      ]
+    }
+  ]
+}

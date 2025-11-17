@@ -24,13 +24,11 @@ public class RequirementsAgentFactory
         var validationService = new JsonValidationService();
         var sessionHistory = new SessionHistoryManager();
         var contextManager = new RequirementsAgentContextManager(workspaceService, fileService, sessionHistory, changeLogService);
-        var executionState = new InMemoryExecutionState();
 
         // Create agent
         return new RequirementsAgent(
             llmProvider,
             contextManager,
-            executionState,
             workspaceService,
             fileService,
             changeLogService,

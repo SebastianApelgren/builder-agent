@@ -21,16 +21,10 @@ public class JsonExtractionService
     {
         var toolCalls = new List<ToolCall>();
 
-        Console.WriteLine($"\n=== DEBUG: JsonExtractionService ===");
-        Console.WriteLine($"Input response length: {response?.Length ?? 0}");
-        Console.WriteLine($"Input response: {response}");
-        Console.WriteLine($"===============================\n");
-
         try
         {
             // First, try to parse the entire response as JSON
             var directParse = TryParseAsToolCalls(response ?? string.Empty);
-            Console.WriteLine($"Direct parse result count: {directParse.Count}");
             if (directParse.Any())
             {
                 return directParse;
@@ -38,11 +32,9 @@ public class JsonExtractionService
 
             // If that fails, try to extract JSON from the response
             var extractedJson = ExtractJsonFromText(response);
-            Console.WriteLine($"Extracted JSON: {extractedJson}");
             if (!string.IsNullOrEmpty(extractedJson))
             {
                 var extractedParse = TryParseAsToolCalls(extractedJson);
-                Console.WriteLine($"Extracted parse result count: {extractedParse.Count}");
                 if (extractedParse.Any())
                 {
                     return extractedParse;
@@ -51,7 +43,6 @@ public class JsonExtractionService
 
             // If still no luck, try to find tool calls using regex patterns
             var regexExtracted = ExtractToolCallsWithRegex(response);
-            Console.WriteLine($"Regex extracted result count: {regexExtracted.Count}");
             if (regexExtracted.Any())
             {
                 return regexExtracted;
@@ -72,38 +63,31 @@ public class JsonExtractionService
         try
         {
             // Try parsing as single tool call
-            var singleCall = JsonSerializer.Deserialize<ToolCall>(json, _jsonOptions);
+            var singleCall = JsonSerializer.Deserialize<ToolCall>(json ?? string.Empty, _jsonOptions);
             if (singleCall != null && !string.IsNullOrEmpty(singleCall.ToolName))
             {
-                Console.WriteLine($"Single call parsed successfully: {singleCall.ToolName}");
                 toolCalls.Add(singleCall);
                 return toolCalls;
             }
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"Single call parse error: {ex.Message}");
+            _ = ex; // suppress
         }
 
         try
         {
             // Try parsing as array of tool calls
-            var multipleCalls = JsonSerializer.Deserialize<List<ToolCall>>(json, _jsonOptions);
+            var multipleCalls = JsonSerializer.Deserialize<List<ToolCall>>(json ?? string.Empty, _jsonOptions);
             if (multipleCalls != null && multipleCalls.Any())
             {
-                Console.WriteLine($"Multiple calls parsed successfully: {multipleCalls.Count} calls");
                 var validCalls = multipleCalls.Where(call => !string.IsNullOrEmpty(call.ToolName)).ToList();
-                Console.WriteLine($"Valid calls: {validCalls.Count}");
-                foreach (var call in validCalls)
-                {
-                    Console.WriteLine($"  - {call.ToolName}");
-                }
                 return validCalls;
             }
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"Multiple calls parse error: {ex.Message}");
+            _ = ex; // suppress
         }
 
         return toolCalls;

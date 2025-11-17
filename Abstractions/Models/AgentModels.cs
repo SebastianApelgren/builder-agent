@@ -25,10 +25,3 @@ public class AgentResult
     public Dictionary<string, object> Context { get; set; } = new();
     public string? Error { get; set; }
 }
-
-public class AgentCapabilities
-{
-    public List<string> AvailableTools { get; set; } = new();
-    public int MaxContextTokens { get; set; }
-    public string[] SupportedLanguages { get; set; } = Array.Empty<string>();
-}

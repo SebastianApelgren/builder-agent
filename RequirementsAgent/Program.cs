@@ -101,13 +101,6 @@ internal class Program
     {
         Console.WriteLine("\n[STATUS] Agent Status:");
         Console.WriteLine($"  Status: {agent.Status}");
-        Console.WriteLine($"  ID: {agent.Id}");
-        Console.WriteLine($"  Name: {agent.Name}");
-        
-        var capabilities = agent.GetCapabilitiesAsync().Result;
-        Console.WriteLine($"  Available Tools: {string.Join(", ", capabilities.AvailableTools)}");
-        Console.WriteLine($"  Max Context Tokens: {capabilities.MaxContextTokens:N0}");
-        Console.WriteLine($"  Supported Languages: {string.Join(", ", capabilities.SupportedLanguages)}");
         Console.WriteLine();
     }
 }

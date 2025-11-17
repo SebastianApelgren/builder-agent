@@ -24,13 +24,11 @@ public class DatabaseAgentFactory
         var validationService = new JsonValidationService();
         var sessionHistory = new SessionHistoryManager();
         var contextManager = new DatabaseAgentContextManager(workspaceService, fileService, sessionHistory);
-        var executionState = new InMemoryExecutionState();
 
         // Create agent
         return new DatabaseAgent(
             llmProvider,
             contextManager,
-            executionState,
             workspaceService,
             fileService,
             changeLogService,

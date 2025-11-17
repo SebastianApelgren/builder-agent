@@ -12,15 +12,11 @@ public class ExampleAgent : BaseAgent
     public ExampleAgent(
         ILLMProvider llmProvider,
         IContextManager contextManager,
-        IExecutionState executionState,
         List<ITool> tools) 
-        : base(llmProvider, contextManager, executionState)
+        : base(llmProvider, contextManager)
     {
         _tools = tools;
     }
-
-    public override string Id => "example-agent";
-    public override string Name => "Example Agent";
 
     public override async Task<AgentResult> ProcessAsync(AgentInput input, CancellationToken cancellationToken = default)
     {
@@ -34,8 +30,6 @@ public class ExampleAgent : BaseAgent
             // Generate tool calls using LLM
             var toolCallRequest = new ToolCallRequest
             {
-                SystemPrompt = "You are a helpful assistant.",
-                UserMessage = input.Message,
                 Context = contextWindow.Items,
                 AvailableTools = _tools.Select(t => t.Schema).ToList(),
                 UsefulData = input.Context
@@ -92,16 +86,6 @@ public class ExampleAgent : BaseAgent
                 ExecutionId = input.ExecutionId
             };
         }
-    }
-
-    public override Task<AgentCapabilities> GetCapabilitiesAsync()
-    {
-        return Task.FromResult(new AgentCapabilities
-        {
-            AvailableTools = _tools.Select(t => t.Name).ToList(),
-            MaxContextTokens = 4000,
-            SupportedLanguages = new[] { "en" }
-        });
     }
 
     public override Task<IEnumerable<ITool>> GetToolsAsync()

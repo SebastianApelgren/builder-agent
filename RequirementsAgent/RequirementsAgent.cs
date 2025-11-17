@@ -19,7 +19,6 @@ public class RequirementsAgent : BaseAgent
     public RequirementsAgent(
         ILLMProvider llmProvider,
         IContextManager contextManager,
-        IExecutionState executionState,
         WorkspaceService workspaceService,
         RequirementsFileService fileService,
         ChangeLogService changeLogService,
@@ -29,7 +28,7 @@ public class RequirementsAgent : BaseAgent
         ToolCallLoggingService toolCallLogger,
         RequirementsAgentContextManager requirementsContextManager,
         OpenAIConfig config) 
-        : base(llmProvider, contextManager, executionState)
+        : base(llmProvider, contextManager)
     {
         _sessionHistory = sessionHistory;
         _toolCallLogger = toolCallLogger;
@@ -50,9 +49,6 @@ public class RequirementsAgent : BaseAgent
         // Initialize workspace
         workspaceService.InitializeRequirements();
     }
-
-    public override string Id => "requirements-agent";
-    public override string Name => "RequirementsAgent";
 
     public override async Task<AgentResult> ProcessAsync(AgentInput input, CancellationToken cancellationToken = default)
     {
@@ -124,11 +120,7 @@ public class RequirementsAgent : BaseAgent
                 }
             }
 
-            // Update context after tool calls
-            if (toolResults.Any())
-            {
-                await _requirementsContextManager.UpdateContextAfterToolCallsAsync(executionId, toolResults);
-            }
+            // Context is rebuilt each call; no post-update needed
 
             // Check if all tool calls were successful
             var allSuccessful = toolResults.All(r => r.Success);
@@ -175,16 +167,6 @@ public class RequirementsAgent : BaseAgent
                 ExecutionId = input.ExecutionId ?? Guid.NewGuid().ToString()
             };
         }
-    }
-
-    public override Task<AgentCapabilities> GetCapabilitiesAsync()
-    {
-        return Task.FromResult(new AgentCapabilities
-        {
-            AvailableTools = _tools.Select(t => t.Name).ToList(),
-            MaxContextTokens = 128000,
-            SupportedLanguages = new[] { "sv", "en" }
-        });
     }
 
     public override Task<IEnumerable<ITool>> GetToolsAsync()
@@ -346,8 +328,8 @@ public class RequirementsAgent : BaseAgent
         if (data.TryGetValue("message", out var message))
         {
             // Return the actual message content from SendMessageToUserTool
-            return message.ToString() ?? "💬 Meddelande skickat";
+            return message.ToString() ?? "Meddelande skickat";
         }
-        return "💬 Meddelande skickat";
+        return "Meddelande skickat";
     }
 }

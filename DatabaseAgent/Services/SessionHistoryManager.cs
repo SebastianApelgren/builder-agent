@@ -23,8 +23,7 @@ public class SessionHistoryManager
         session.Add(new ContextItem
         {
             Type = ContextItemType.AssistantToolCalls,
-            Content = $"Tool Call: {toolName}\nParameters: {JsonSerializer.Serialize(parameters, _jsonOptions)}",
-            Timestamp = DateTime.UtcNow
+            Content = $"Tool Call: {toolName}\nParameters: {JsonSerializer.Serialize(parameters, _jsonOptions)}"
         });
     }
 
@@ -47,8 +46,7 @@ public class SessionHistoryManager
         session.Add(new ContextItem
         {
             Type = success ? ContextItemType.ToolResult : ContextItemType.Error,
-            Content = content,
-            Timestamp = DateTime.UtcNow
+            Content = content
         });
     }
 
@@ -73,8 +71,7 @@ public class SessionHistoryManager
         session.Add(new ContextItem
         {
             Type = ContextItemType.UserMessage,
-            Content = message,
-            Timestamp = DateTime.UtcNow
+            Content = message
         });
     }
 
@@ -84,8 +81,7 @@ public class SessionHistoryManager
         session.Add(new ContextItem
         {
             Type = ContextItemType.AssistantMessage,
-            Content = message,
-            Timestamp = DateTime.UtcNow
+            Content = message
         });
     }
 
@@ -109,11 +105,6 @@ public class SessionHistoryManager
         }
     }
 
-    public bool HasSession(string executionId)
-    {
-        return _sessionHistory.ContainsKey(executionId);
-    }
-
     private List<ContextItem> GetOrCreateSession(string executionId)
     {
         if (!_sessionHistory.ContainsKey(executionId))
@@ -121,20 +112,5 @@ public class SessionHistoryManager
             _sessionHistory[executionId] = new List<ContextItem>();
         }
         return _sessionHistory[executionId];
-    }
-
-    public int GetSessionItemCount(string executionId)
-    {
-        return GetOrCreateSession(executionId).Count;
-    }
-
-    public List<ContextItem> GetRecentItems(string executionId, int count = 10)
-    {
-        var session = GetOrCreateSession(executionId);
-        return session
-            .OrderByDescending(item => item.Timestamp)
-            .Take(count)
-            .OrderBy(item => item.Timestamp)
-            .ToList();
     }
 }

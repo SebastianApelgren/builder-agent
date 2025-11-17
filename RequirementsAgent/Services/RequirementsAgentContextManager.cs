@@ -24,10 +24,17 @@ public class RequirementsAgentContextManager : IContextManager
         _changeLogService = changeLogService;
     }
 
-    public async Task<ContextWindow> BuildContextAsync(string executionId)
+    public async Task<ContextWindow> BuildContextAsync(string executionId, int maxTokens = 128000)
     {
         var contextItems = new List<ContextItem>();
         var usefulData = new List<string>();
+
+        // 1) System Prompt
+        contextItems.Add(new ContextItem
+        {
+            Type = ContextItemType.SystemMessage,
+            Content = await LoadSystemPromptAsync()
+        });
 
         // Add current requirements state
         var requirements = _fileService.LoadRequirements();
@@ -40,8 +47,7 @@ public class RequirementsAgentContextManager : IContextManager
         contextItems.Add(new ContextItem
         {
             Type = ContextItemType.UsefulData,
-            Content = requirementsJson,
-            Timestamp = DateTime.UtcNow
+            Content = requirementsJson
         });
 
         usefulData.Add($"Current requirements file contains {requirements.Areas.Count} areas");
@@ -65,7 +71,6 @@ public class RequirementsAgentContextManager : IContextManager
             {
                 Type = contextType,
                 Content = message.Content,
-                Timestamp = message.Timestamp,
                 Metadata = new Dictionary<string, object>
                 {
                     ["tool_name"] = message.ToolName ?? "",
@@ -83,7 +88,6 @@ public class RequirementsAgentContextManager : IContextManager
             {
                 Type = ContextItemType.UsefulData,
                 Content = $"{change.Action} {change.TargetType} {change.TargetId}: {change.Description}",
-                Timestamp = DateTime.Parse(change.Timestamp),
                 Metadata = new Dictionary<string, object>
                 {
                     ["action"] = change.Action,
@@ -99,6 +103,17 @@ public class RequirementsAgentContextManager : IContextManager
         usefulData.Add($"Requirements file: {_workspaceService.RequirementsFilePath}");
         usefulData.Add($"Changes file: {_workspaceService.ChangesFilePath}");
 
+        // Add requirements schema JSON as system message (authoritative schema reference)
+        var schemaJson = LoadRequirementsSchemaJson();
+        if (!string.IsNullOrWhiteSpace(schemaJson))
+        {
+            contextItems.Add(new ContextItem
+            {
+                Type = ContextItemType.SystemMessage,
+                Content = $"requirementsSchema (JSON):\n{schemaJson}"
+            });
+        }
+
         var usefulDataDict = new Dictionary<string, object>();
         for (int i = 0; i < usefulData.Count; i++)
         {
@@ -112,33 +127,50 @@ public class RequirementsAgentContextManager : IContextManager
         };
     }
 
-    public async Task UpdateContextAfterToolCallsAsync(string executionId, List<ToolResult> toolResults)
+    private Task<string> LoadSystemPromptAsync()
     {
-        // The context is rebuilt on each call, so no specific update is needed here
-        // This method is kept for compatibility with the interface
-        await Task.CompletedTask;
+        // Try multiple possible paths for the system prompt
+        var possiblePaths = new[]
+        {
+            // Relative to current working directory
+            Path.Combine("RequirementsAgent", "Prompts", "SystemPrompt.md"),
+            // Relative to application base directory
+            Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "RequirementsAgent", "Prompts", "SystemPrompt.md"),
+            // Go up from bin/Debug/net8.0 to source directory
+            Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "..", "Prompts", "SystemPrompt.md"),
+            // Alternative: go up to solution root then to project
+            Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "..", "..", "RequirementsAgent", "Prompts", "SystemPrompt.md"),
+            // Absolute path from current directory
+            Path.GetFullPath(Path.Combine("RequirementsAgent", "Prompts", "SystemPrompt.md"))
+        };
+
+        foreach (var path in possiblePaths)
+        {
+            if (File.Exists(path))
+            {
+                return File.ReadAllTextAsync(path);
+            }
+        }
+        return Task.FromResult("# RequirementsAgent System Prompt\n\n[System prompt not found]");
     }
 
-    public Task<ContextWindow> BuildContextAsync(string executionId, int maxItems)
+    private string LoadRequirementsSchemaJson()
     {
-        return BuildContextAsync(executionId);
-    }
-
-    public Task AddToContextAsync(string executionId, ContextItem item)
-    {
-        // Context is built dynamically, so no need to add items manually
-        return Task.CompletedTask;
-    }
-
-    public Task CompactContextAsync(string executionId, int targetTokens)
-    {
-        // Context is built dynamically with limited items, so no need to compact
-        return Task.CompletedTask;
-    }
-
-    public Task ClearContextAsync(string executionId)
-    {
-        // Context is built dynamically, so no need to clear
-        return Task.CompletedTask;
+        try
+        {
+            var currentDir = Environment.CurrentDirectory;
+            var projectRoot = currentDir;
+            if (currentDir.EndsWith("bin\\Debug\\net8.0") || currentDir.EndsWith("bin/Debug/net8.0"))
+            {
+                projectRoot = Path.GetFullPath(Path.Combine(currentDir, "..", "..", ".."));
+            }
+            var schemaPath = Path.Combine(projectRoot, "Data", "schema_requirements.json");
+            if (File.Exists(schemaPath))
+            {
+                return File.ReadAllText(schemaPath);
+            }
+        }
+        catch { }
+        return string.Empty;
     }
 }

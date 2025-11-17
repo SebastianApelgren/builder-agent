@@ -2,8 +2,6 @@ namespace Abstractions.Models;
 
 public class ContextWindow
 {
-    public string SystemPrompt { get; set; } = string.Empty;
-    public string UserQuery { get; set; } = string.Empty;
     public List<ContextItem> Items { get; set; } = new();
     public Dictionary<string, object> UsefulData { get; set; } = new();
     public int MaxTokens { get; set; } = 128000;
@@ -14,7 +12,6 @@ public class ContextItem
 {
     public ContextItemType Type { get; set; }
     public string Content { get; set; } = string.Empty;
-    public DateTime Timestamp { get; set; } = DateTime.UtcNow;
     public Dictionary<string, object> Metadata { get; set; } = new();
 }
 

@@ -30,5 +30,4 @@ public class ToolCall
     [JsonPropertyName("tool_name")]
     public string ToolName { get; set; } = string.Empty;
     public Dictionary<string, object> Parameters { get; set; } = new();
-    public string? CallId { get; set; }
 }

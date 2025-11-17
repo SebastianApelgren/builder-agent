@@ -1,0 +1,290 @@
+{
+  "changes": [
+    {
+      "timestamp": "2025-11-17T13:46:48.558Z",
+      "change_type": "application_with_groups_created",
+      "details": "Created application \u0027GymApp\u0027 with 3 empty groups: Members, Classes, Instructors",
+      "metadata": {
+        "app_name": "GymApp",
+        "groups_count": 3,
+        "group_names": [
+          "Members",
+          "Classes",
+          "Instructors"
+        ]
+      },
+      "operations": [
+        {
+          "operation_type": "create",
+          "target_type": "application",
+          "target_id": "GymApp",
+          "target_name": "GymApp",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created application \u0027GymApp\u0027"
+        },
+        {
+          "operation_type": "create",
+          "target_type": "group",
+          "target_id": "Members",
+          "target_name": "Members",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created group \u0027Members\u0027 in application \u0027GymApp\u0027"
+        },
+        {
+          "operation_type": "create",
+          "target_type": "group",
+          "target_id": "Classes",
+          "target_name": "Classes",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created group \u0027Classes\u0027 in application \u0027GymApp\u0027"
+        },
+        {
+          "operation_type": "create",
+          "target_type": "group",
+          "target_id": "Instructors",
+          "target_name": "Instructors",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created group \u0027Instructors\u0027 in application \u0027GymApp\u0027"
+        }
+      ]
+    },
+    {
+      "timestamp": "2025-11-17T13:46:48.595Z",
+      "change_type": "content_added_to_group",
+      "details": "Added 1 classes with full content to group \u0027Members\u0027: Member",
+      "metadata": {
+        "app_name": "GymApp",
+        "group_name": "Members",
+        "classes_added": [
+          "Member"
+        ],
+        "total_classes": 1,
+        "total_attributes": 3,
+        "total_relations": 2,
+        "total_clusters": 0
+      },
+      "operations": [
+        {
+          "operation_type": "create",
+          "target_type": "class",
+          "target_id": "Member",
+          "target_name": "Member",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created class \u0027Member\u0027 in group \u0027Members\u0027"
+        }
+      ]
+    },
+    {
+      "timestamp": "2025-11-17T13:46:48.615Z",
+      "change_type": "content_added_to_group",
+      "details": "Added 1 classes with full content to group \u0027Classes\u0027: WorkoutClass",
+      "metadata": {
+        "app_name": "GymApp",
+        "group_name": "Classes",
+        "classes_added": [
+          "WorkoutClass"
+        ],
+        "total_classes": 1,
+        "total_attributes": 3,
+        "total_relations": 0,
+        "total_clusters": 0
+      },
+      "operations": [
+        {
+          "operation_type": "create",
+          "target_type": "class",
+          "target_id": "WorkoutClass",
+          "target_name": "WorkoutClass",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created class \u0027WorkoutClass\u0027 in group \u0027Classes\u0027"
+        }
+      ]
+    },
+    {
+      "timestamp": "2025-11-17T13:46:48.626Z",
+      "change_type": "content_added_to_group",
+      "details": "Added 1 classes with full content to group \u0027Instructors\u0027: Instructor",
+      "metadata": {
+        "app_name": "GymApp",
+        "group_name": "Instructors",
+        "classes_added": [
+          "Instructor"
+        ],
+        "total_classes": 1,
+        "total_attributes": 2,
+        "total_relations": 2,
+        "total_clusters": 0
+      },
+      "operations": [
+        {
+          "operation_type": "create",
+          "target_type": "class",
+          "target_id": "Instructor",
+          "target_name": "Instructor",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created class \u0027Instructor\u0027 in group \u0027Instructors\u0027"
+        }
+      ]
+    },
+    {
+      "timestamp": "2025-11-17T13:49:26.400Z",
+      "change_type": "group_added_to_application",
+      "details": "Added new group \u0027Bookings\u0027 to application \u0027GymApp\u0027",
+      "metadata": {
+        "app_name": "GymApp",
+        "group_name": "Bookings"
+      },
+      "operations": [
+        {
+          "operation_type": "create",
+          "target_type": "group",
+          "target_id": "Bookings",
+          "target_name": "Bookings",
+          "old_values": {},
+          "new_values": {},
+          "description": "Added group \u0027Bookings\u0027 to application \u0027GymApp\u0027"
+        }
+      ]
+    },
+    {
+      "timestamp": "2025-11-17T13:49:26.413Z",
+      "change_type": "group_added_to_application",
+      "details": "Added new group \u0027Payments\u0027 to application \u0027GymApp\u0027",
+      "metadata": {
+        "app_name": "GymApp",
+        "group_name": "Payments"
+      },
+      "operations": [
+        {
+          "operation_type": "create",
+          "target_type": "group",
+          "target_id": "Payments",
+          "target_name": "Payments",
+          "old_values": {},
+          "new_values": {},
+          "description": "Added group \u0027Payments\u0027 to application \u0027GymApp\u0027"
+        }
+      ]
+    },
+    {
+      "timestamp": "2025-11-17T13:49:26.424Z",
+      "change_type": "content_added_to_group",
+      "details": "Added 1 classes with full content to group \u0027Bookings\u0027: Booking",
+      "metadata": {
+        "app_name": "GymApp",
+        "group_name": "Bookings",
+        "classes_added": [
+          "Booking"
+        ],
+        "total_classes": 1,
+        "total_attributes": 4,
+        "total_relations": 4,
+        "total_clusters": 0
+      },
+      "operations": [
+        {
+          "operation_type": "create",
+          "target_type": "class",
+          "target_id": "Booking",
+          "target_name": "Booking",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created class \u0027Booking\u0027 in group \u0027Bookings\u0027"
+        }
+      ]
+    },
+    {
+      "timestamp": "2025-11-17T13:49:26.434Z",
+      "change_type": "content_added_to_group",
+      "details": "Added 1 classes with full content to group \u0027Payments\u0027: Payment",
+      "metadata": {
+        "app_name": "GymApp",
+        "group_name": "Payments",
+        "classes_added": [
+          "Payment"
+        ],
+        "total_classes": 1,
+        "total_attributes": 6,
+        "total_relations": 4,
+        "total_clusters": 0
+      },
+      "operations": [
+        {
+          "operation_type": "create",
+          "target_type": "class",
+          "target_id": "Payment",
+          "target_name": "Payment",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created class \u0027Payment\u0027 in group \u0027Payments\u0027"
+        }
+      ]
+    },
+    {
+      "timestamp": "2025-11-17T13:49:26.446Z",
+      "change_type": "content_added_to_group",
+      "details": "Added 1 classes with full content to group \u0027Members\u0027: MembershipType",
+      "metadata": {
+        "app_name": "GymApp",
+        "group_name": "Members",
+        "classes_added": [
+          "MembershipType"
+        ],
+        "total_classes": 1,
+        "total_attributes": 5,
+        "total_relations": 0,
+        "total_clusters": 0
+      },
+      "operations": [
+        {
+          "operation_type": "create",
+          "target_type": "class",
+          "target_id": "MembershipType",
+          "target_name": "MembershipType",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created class \u0027MembershipType\u0027 in group \u0027Members\u0027"
+        }
+      ]
+    },
+    {
+      "timestamp": "2025-11-17T13:49:26.458Z",
+      "change_type": "content_added_to_group",
+      "details": "Added 1 classes with full content to group \u0027Classes\u0027: ClassCategory",
+      "metadata": {
+        "app_name": "GymApp",
+        "group_name": "Classes",
+        "classes_added": [
+          "ClassCategory"
+        ],
+        "total_classes": 1,
+        "total_attributes": 2,
+        "total_relations": 0,
+        "total_clusters": 0
+      },
+      "operations": [
+        {
+          "operation_type": "create",
+          "target_type": "class",
+          "target_id": "ClassCategory",
+          "target_name": "ClassCategory",
+          "old_values": {},
+          "new_values": {},
+          "description": "Created class \u0027ClassCategory\u0027 in group \u0027Classes\u0027"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "created": "2025-11-17T13:45:37.218Z",
+    "version": "2.0.0",
+    "workspace": "C:\\Users\\Sebastian Apelgren\\code\\builder-agent\\DatabaseAgent\\AgentWorkspaces\\DatabaseAgent_20251117_134537"
+  }
+}

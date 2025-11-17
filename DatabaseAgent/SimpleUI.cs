@@ -75,7 +75,8 @@ public class SimpleUI
             }
 
             // Display tool call logs
-            var toolCallLogs = _agent.GetToolCallLogs(result.ExecutionId);
+            var execId = result.ExecutionId ?? _conversationId;
+            var toolCallLogs = _agent.GetToolCallLogs(execId);
             if (toolCallLogs.Any())
             {
                 Console.WriteLine($"\nTool Calls Executed ({toolCallLogs.Count}):");
